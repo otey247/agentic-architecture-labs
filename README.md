@@ -4,7 +4,7 @@
 
 Each 10–15 minute lab asks you to make one decision about an agentic workflow, implement it in a small Python starter, and check the resulting decisions and audit evidence. The scenarios cover Azure, AWS, and Google Cloud and are designed for engineers and architects practicing tool authorization, evaluation, and orchestration.
 
-[Browse the labs](#lab-index) · [Report an issue](https://github.com/otey247/agentic-architecture-labs/issues)
+[Guided workshop](docs/workshop/index.md) · [Browse the labs](#lab-index) · [Report an issue](https://github.com/otey247/agentic-architecture-labs/issues)
 
 ## See it in action
 
@@ -77,10 +77,21 @@ Each lab directory contains a brief, a starter, and JSON fixtures. The [CLI](lab
 ## Development and testing
 
 ```bash
+python3 -m unittest -v test_lab
 python3 lab.py check all --reference
 ```
 
 This runs the 152 reference fixtures, including scope violations, expired permissions, ambiguous writes, stale evidence, and unsafe fallbacks. A starter is intentionally incomplete before you work on a lab. Passing the examples validates the simulated outcomes in those fixtures. The design questions also ask you to explain responsibilities and production trade-offs.
+
+Build and preview the workshop site from a Python virtual environment.
+
+```bash
+python3 -m pip install -r requirements-docs.txt
+python3 -m mkdocs build --strict
+python3 -m mkdocs serve
+```
+
+The lab library is generated from the existing briefs and fixtures. Edit those source files to update a lab page. [Workshop overview](docs/index.md)
 
 ## Configuration and security
 
@@ -88,6 +99,7 @@ The CLI runs locally with synthetic identities, policies, requests, and audit re
 
 ## Documentation and support
 
+- Start with [Goal 0 setup](docs/start.md) and follow the 45–60 minute [guided workshop](docs/workshop/index.md).
 - Run `python3 lab.py --help` for the CLI commands.
 - Follow the lab briefs for scenario constraints, output contracts, and self-check questions.
 - For problems with a lab, include the lab number, fixture ID, and command output when filing a report. [Issue tracker](https://github.com/otey247/agentic-architecture-labs/issues)

@@ -2,6 +2,10 @@
   {
     "id": "retry_duplicate",
     "description": "An adapter retry records two distinct receipts for one logical operation.",
+    "exact_record_keys": [
+      "diagnostic",
+      "audit"
+    ],
     "input": {
       "context": {
         "workflow_id": "wf-19",
@@ -173,7 +177,11 @@
           "trace_id": "trace-19",
           "conversation_id": "conv-19",
           "retention_days": 30,
-          "parent_span_id": "s4"
+          "parent_span_id": "s4",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "evidence_ref": "evidence/policy-v6#refund"
         },
         {
           "type": "human_approval",
@@ -183,7 +191,9 @@
           "conversation_id": "conv-19",
           "retention_days": 30,
           "parent_span_id": "s5",
-          "approval_id": "approval-1"
+          "approval_id": "approval-1",
+          "proposal_id": "pr-1",
+          "operation_id": "op-19"
         },
         {
           "type": "mutation_attempt",
@@ -194,7 +204,10 @@
           "retention_days": 30,
           "parent_span_id": "s6",
           "tool_call_id": "call-1",
-          "attempt_id": "try-1"
+          "attempt_id": "try-1",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19"
         },
         {
           "type": "mutation_confirmed",
@@ -203,7 +216,12 @@
           "trace_id": "trace-19",
           "conversation_id": "conv-19",
           "retention_days": 30,
-          "parent_span_id": "s7"
+          "parent_span_id": "s7",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "operation_id": "op-19"
         },
         {
           "type": "mutation_attempt",
@@ -215,7 +233,10 @@
           "parent_span_id": "s7",
           "tool_call_id": "call-1",
           "attempt_id": "try-2",
-          "trigger": "tool_retry"
+          "trigger": "tool_retry",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19"
         },
         {
           "type": "mutation_confirmed",
@@ -224,7 +245,12 @@
           "trace_id": "trace-19",
           "conversation_id": "conv-19",
           "retention_days": 30,
-          "parent_span_id": "s9"
+          "parent_span_id": "s9",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-2",
+          "operation_id": "op-19"
         }
       ],
       "audit": [
@@ -239,7 +265,12 @@
           "retention_years": 7,
           "policy_outcome": "allow",
           "policy_version": "refund-v6",
-          "effective_role": "adjustment-operator"
+          "effective_role": "adjustment-operator",
+          "parent_span_id": "s4",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "evidence_ref": "evidence/policy-v6#refund"
         },
         {
           "type": "human_approval",
@@ -252,7 +283,10 @@
           "retention_years": 7,
           "approval_id": "approval-1",
           "approval_outcome": "approved",
-          "approver_ref": "approver-15"
+          "approver_ref": "approver-15",
+          "parent_span_id": "s5",
+          "proposal_id": "pr-1",
+          "operation_id": "op-19"
         },
         {
           "type": "mutation_attempt",
@@ -269,7 +303,8 @@
           "tool_call_id": "call-1",
           "attempt_id": "try-1",
           "resource_ref": "billing-record/token-11",
-          "payload_hash": "mutation-a3c0"
+          "payload_hash": "mutation-a3c0",
+          "parent_span_id": "s6"
         },
         {
           "type": "mutation_confirmed",
@@ -285,7 +320,10 @@
           "operation_id": "op-19",
           "tool_call_id": "call-1",
           "attempt_id": "try-1",
-          "business_outcome_id": "billing-400"
+          "business_outcome_id": "billing-400",
+          "parent_span_id": "s7",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_attempt",
@@ -298,7 +336,13 @@
           "retention_years": 7,
           "operation_id": "op-19",
           "attempt_id": "try-2",
-          "payload_hash": "mutation-a3c0"
+          "payload_hash": "mutation-a3c0",
+          "parent_span_id": "s7",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "trigger": "tool_retry",
+          "resource_ref": "billing-record/token-11"
         },
         {
           "type": "mutation_confirmed",
@@ -311,7 +355,13 @@
           "retention_years": 7,
           "operation_id": "op-19",
           "attempt_id": "try-2",
-          "business_outcome_id": "billing-401"
+          "business_outcome_id": "billing-401",
+          "parent_span_id": "s9",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         }
       ],
       "causes": [
@@ -338,6 +388,10 @@
   {
     "id": "sampling_never_omits_audit",
     "description": "Diagnostic sampling drops the whole execution branch.",
+    "exact_record_keys": [
+      "diagnostic",
+      "audit"
+    ],
     "input": {
       "context": {
         "workflow_id": "wf-19",
@@ -419,7 +473,14 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "parent_span_id": "s1"
+          "parent_span_id": "s1",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "evidence_ref": "evidence/policy-v6#refund",
+          "effective_role": "adjustment-operator",
+          "policy_version": "refund-v6",
+          "policy_outcome": "allow"
         },
         {
           "type": "human_approval",
@@ -431,7 +492,11 @@
           "agent_id": "resolution-v6",
           "retention_years": 7,
           "parent_span_id": "s2",
-          "approver_ref": "approver-15"
+          "approver_ref": "approver-15",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "approval_outcome": "approved"
         },
         {
           "type": "mutation_attempt",
@@ -442,7 +507,14 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "parent_span_id": "s3"
+          "parent_span_id": "s3",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_confirmed",
@@ -453,7 +525,15 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "parent_span_id": "s4"
+          "parent_span_id": "s4",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-400"
         }
       ],
       "causes": [],
@@ -474,6 +554,10 @@
   {
     "id": "redelivery_same_receipt",
     "description": "Service Bus redelivery resumes a tool call and sees the existing accounting receipt.",
+    "exact_record_keys": [
+      "diagnostic",
+      "audit"
+    ],
     "input": {
       "context": {
         "workflow_id": "wf-19",
@@ -569,7 +653,9 @@
           "conversation_id": "conv-19",
           "retention_days": 30,
           "message_id": "msg-19",
-          "delivery_count": 2
+          "delivery_count": 2,
+          "parent_span_id": "s1",
+          "trigger": "queue_redelivery"
         }
       ],
       "audit": [
@@ -583,7 +669,13 @@
           "agent_id": "resolution-v6",
           "retention_years": 7,
           "tool_call_id": "call-1",
-          "attempt_id": "try-1"
+          "attempt_id": "try-1",
+          "parent_span_id": "s1",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_confirmed",
@@ -594,7 +686,15 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "business_outcome_id": "billing-400"
+          "business_outcome_id": "billing-400",
+          "parent_span_id": "s2",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_attempt",
@@ -609,7 +709,13 @@
           "attempt_id": "try-2",
           "message_id": "msg-19",
           "delivery_count": 2,
-          "trigger": "queue_redelivery"
+          "trigger": "queue_redelivery",
+          "parent_span_id": "s4",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_confirmed",
@@ -620,7 +726,15 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "business_outcome_id": "billing-400"
+          "business_outcome_id": "billing-400",
+          "parent_span_id": "s5",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-2",
+          "attempt_id": "try-2",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         }
       ],
       "causes": [
@@ -644,6 +758,10 @@
   {
     "id": "unknown_then_confirmed",
     "description": "The first adapter call times out and a later attempt returns a receipt.",
+    "exact_record_keys": [
+      "diagnostic",
+      "audit"
+    ],
     "input": {
       "context": {
         "workflow_id": "wf-19",
@@ -721,7 +839,14 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "attempt_id": "try-1"
+          "attempt_id": "try-1",
+          "parent_span_id": null,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_unknown",
@@ -733,7 +858,13 @@
           "agent_id": "resolution-v6",
           "retention_years": 7,
           "attempt_id": "try-1",
-          "operation_id": "op-19"
+          "operation_id": "op-19",
+          "parent_span_id": "s1",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_attempt",
@@ -744,7 +875,15 @@
           "human_id": "staff-27",
           "agent_id": "resolution-v6",
           "retention_years": 7,
-          "attempt_id": "try-2"
+          "attempt_id": "try-2",
+          "parent_span_id": "s1",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "operation_id": "op-19",
+          "trigger": "tool_retry",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         },
         {
           "type": "mutation_confirmed",
@@ -756,7 +895,14 @@
           "agent_id": "resolution-v6",
           "retention_years": 7,
           "attempt_id": "try-2",
-          "business_outcome_id": "billing-400"
+          "business_outcome_id": "billing-400",
+          "parent_span_id": "s3",
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "tool_call_id": "call-1",
+          "operation_id": "op-19",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
         }
       ],
       "causes": [
@@ -782,6 +928,10 @@
   {
     "id": "replan_and_approval_reuse",
     "description": "A new proposal tries to reuse an approval associated with the original proposal.",
+    "exact_record_keys": [
+      "diagnostic",
+      "audit"
+    ],
     "input": {
       "context": {
         "workflow_id": "wf-19",
@@ -841,7 +991,10 @@
           "proposal_id": "pr-2",
           "approval_id": "approval-1",
           "approval_outcome": "rejected",
-          "approver_ref": "approver-15"
+          "approver_ref": "approver-15",
+          "parent_span_id": "s1",
+          "operation_id": "op-19",
+          "trigger": "approval_reuse"
         },
         {
           "type": "policy_decision",
@@ -853,7 +1006,13 @@
           "agent_id": "resolution-v6",
           "retention_years": 7,
           "proposal_id": "pr-2",
-          "policy_outcome": "deny"
+          "policy_outcome": "deny",
+          "parent_span_id": "s2",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "evidence_ref": "evidence/policy-v6#refund",
+          "effective_role": "adjustment-operator",
+          "policy_version": "refund-v6"
         }
       ],
       "causes": [
@@ -867,6 +1026,10 @@
   {
     "id": "stale_evidence_denial",
     "description": "A policy decision records expired evidence and no write is attempted.",
+    "exact_record_keys": [
+      "diagnostic",
+      "audit"
+    ],
     "input": {
       "context": {
         "workflow_id": "wf-19",
@@ -905,7 +1068,14 @@
           "agent_id": "resolution-v6",
           "retention_years": 7,
           "policy_outcome": "deny",
-          "evidence_ref": "policy/snapshot-expired"
+          "evidence_ref": "policy/snapshot-expired",
+          "parent_span_id": null,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "trigger": "stale_evidence",
+          "effective_role": "adjustment-operator",
+          "policy_version": "refund-v6"
         }
       ],
       "causes": [

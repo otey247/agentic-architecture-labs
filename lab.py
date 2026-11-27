@@ -53,6 +53,21 @@ def first_difference(expected, actual, path="result"):
     return None
 
 
+def fixture_difference(fixture, result):
+    expected = fixture["expect"]
+    difference = first_difference(expected, result)
+    if difference:
+        return difference
+
+    for field in fixture.get("exact_record_keys", ()):
+        for index, (wanted, observed) in enumerate(zip(expected[field], result[field])):
+            extra = observed.keys() - wanted.keys()
+            if extra:
+                key = min(extra, key=repr)
+                return f"result.{field}[{index}] contains unexpected field {key!r}"
+    return None
+
+
 def check(folder, use_reference=False):
     path = reference_path(folder) if use_reference else folder / "starter.py"
     fixtures = read_cases(folder)
@@ -70,7 +85,7 @@ def check(folder, use_reference=False):
             if not isinstance(result, dict):
                 raise TypeError("solve(case) must return a dictionary")
             json.dumps(result, allow_nan=False)
-            difference = first_difference(case["expect"], result)
+            difference = fixture_difference(case, result)
         except NotImplementedError:
             difference = "complete solve(case) in starter.py"
         except Exception as error:

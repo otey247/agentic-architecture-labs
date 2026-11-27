@@ -1,0 +1,97 @@
+site_name: Agentic Architecture Workshop
+site_description: Hands-on architecture labs for enterprise agent workflows
+site_url: https://otey247.github.io/agentic-architecture-labs/
+repo_url: https://github.com/otey247/agentic-architecture-labs
+repo_name: otey247/agentic-architecture-labs
+
+theme:
+  name: material
+  font: false
+  icon:
+    logo: material/source-branch
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - search.highlight
+
+extra_css:
+  - stylesheets/workshop.css
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - scripts/generate_lab_library.py
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+
+nav:
+  - Overview: index.md
+  - Goal 0 · Set up the kit: start.md
+  - Guided workshop:
+      - workshop/index.md
+      - 1 · Gate an approval: workshop/lab-01.md
+      - 2 · Recover an uncertain write: workshop/lab-10.md
+      - 3 · Reconstruct a duplicate credit: workshop/lab-19.md
+  - Lab library:
+      - labs/index.md
+      - Tool authorization and approvals:
+          - 01 · Prior-authorization writes: labs/01-prior-authorization.md
+          - 03 · Vendor counteroffer: labs/03-vendor-counteroffer.md
+          - 05 · Identity containment: labs/05-identity-containment.md
+          - 06 · Claims pipeline policy: labs/06-pipeline-tool-gateway.md
+          - 07 · Production access: labs/07-entitlement-resolution.md
+          - 09 · Cross-tenant MCP calls: labs/09-cross-tenant-tool-auth.md
+      - Controlled execution and recovery:
+          - 02 · Manufacturing tool sequence: labs/02-manufacturing-tool-sequence.md
+          - 04 · Production remediation: labs/04-production-remediation.md
+          - 10 · Uncertain financial write: labs/10-partial-failure-recovery.md
+          - 13 · Concurrent agent changes: labs/13-concurrent-changes.md
+          - 16 · Tool contract drift: labs/16-tool-contract-drift.md
+          - 22 · Agent-to-agent handoff: labs/22-agent-to-agent-handoff.md
+      - Evidence and governance:
+          - 08 · Evidence freshness: labs/08-evidence-freshness.md
+          - 15 · Governance registry: labs/15-registry-reconciliation.md
+          - 18 · Trusted metric: labs/18-publishing-trusted-metric.md
+          - 19 · Multi-agent incident: labs/19-reconstructing-agent-failure.md
+      - Evaluation and model routing:
+          - 11 · Prompt-injection evaluation: labs/11-prompt-injection-evaluation.md
+          - 12 · Model upgrade gate: labs/12-model-release-gate.md
+          - 20 · Dynamic model routing: labs/20-dynamic-model-routing.md
+      - Delegation and runtime isolation:
+          - 14 · Bounded delegation: labs/14-bounded-delegation.md
+          - 17 · Generated code sandbox: labs/17-sandboxing-generated-code.md
+          - 21 · Agent quarantine: labs/21-agent-quarantine.md
