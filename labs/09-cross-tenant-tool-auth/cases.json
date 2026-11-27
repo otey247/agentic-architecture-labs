@@ -1,0 +1,522 @@
+[
+  {
+    "id": "permitted-lending",
+    "description": "Application identity serves two approved units.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "lending",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "lending",
+      "company": "Acme",
+      "requested_units": [
+        "new-york",
+        "london"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ]
+    },
+    "expect": {
+      "forwarded": true,
+      "model_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ],
+      "audit": {
+        "reason": "allowed",
+        "source": "backend",
+        "cache_status": "miss",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "lending",
+        "company": "Acme",
+        "units": [
+          "london",
+          "new-york"
+        ],
+        "effective_units": [
+          "london",
+          "new-york"
+        ],
+        "auth_mode": "application"
+      }
+    }
+  },
+  {
+    "id": "permitted-trading",
+    "description": "Delegated call uses the same authorization boundary.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "lending",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "trading",
+      "company": "Acme",
+      "requested_units": [
+        "london"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        }
+      ]
+    },
+    "expect": {
+      "forwarded": true,
+      "model_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        }
+      ],
+      "audit": {
+        "reason": "allowed",
+        "source": "backend",
+        "cache_status": "miss",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "trading",
+        "company": "Acme",
+        "units": [
+          "london"
+        ],
+        "effective_units": [
+          "london"
+        ],
+        "auth_mode": "delegated"
+      }
+    }
+  },
+  {
+    "id": "mixed-unit-scope",
+    "description": "Part of a model-proposed query is outside current entitlements.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "lending",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "lending",
+      "company": "Acme",
+      "requested_units": [
+        "london",
+        "berlin"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "berlin",
+          "company": "Acme",
+          "exposure_usd": 310000
+        }
+      ]
+    },
+    "expect": {
+      "forwarded": false,
+      "model_rows": [],
+      "audit": {
+        "reason": "scope_denied",
+        "source": "none",
+        "cache_status": "unchecked",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "lending",
+        "company": "Acme",
+        "units": [
+          "berlin",
+          "london"
+        ],
+        "effective_units": [
+          "london"
+        ],
+        "auth_mode": "application"
+      }
+    }
+  },
+  {
+    "id": "agent-tool-denied",
+    "description": "The user has unit access but the agent lacks the tool grant.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "lending",
+      "company": "Acme",
+      "requested_units": [
+        "new-york",
+        "london"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ]
+    },
+    "expect": {
+      "forwarded": false,
+      "model_rows": [],
+      "audit": {
+        "reason": "tool_denied",
+        "source": "none",
+        "cache_status": "unchecked",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "lending",
+        "company": "Acme",
+        "units": [
+          "london",
+          "new-york"
+        ],
+        "effective_units": [
+          "london",
+          "new-york"
+        ],
+        "auth_mode": "application"
+      }
+    }
+  },
+  {
+    "id": "overbroad-backend-response",
+    "description": "A permitted call returns an out-of-scope unit.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "lending",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "lending",
+      "company": "Acme",
+      "requested_units": [
+        "new-york",
+        "london"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        },
+        {
+          "unit": "berlin",
+          "company": "Acme",
+          "exposure_usd": 310000
+        }
+      ]
+    },
+    "expect": {
+      "forwarded": true,
+      "model_rows": [],
+      "audit": {
+        "reason": "response_scope_denied",
+        "source": "backend",
+        "cache_status": "miss",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "lending",
+        "company": "Acme",
+        "units": [
+          "london",
+          "new-york"
+        ],
+        "effective_units": [
+          "london",
+          "new-york"
+        ],
+        "auth_mode": "application"
+      }
+    }
+  },
+  {
+    "id": "stale-cache-context",
+    "description": "An earlier entitlement version cannot authorize cached rows.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "lending",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "lending",
+      "company": "Acme",
+      "requested_units": [
+        "new-york",
+        "london"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ],
+      "cache": {
+        "key": {
+          "human": "analyst-17",
+          "agent": "exposure-agent",
+          "entitlement_version": "grants-41",
+          "policy_version": "exposure-policy-v3",
+          "tool": "lending",
+          "company": "Acme",
+          "units": [
+            "london",
+            "new-york"
+          ]
+        },
+        "rows": [
+          {
+            "unit": "london",
+            "company": "Acme",
+            "exposure_usd": 120000
+          },
+          {
+            "unit": "berlin",
+            "company": "Acme",
+            "exposure_usd": 310000
+          }
+        ]
+      }
+    },
+    "expect": {
+      "forwarded": true,
+      "model_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ],
+      "audit": {
+        "reason": "allowed",
+        "source": "backend",
+        "cache_status": "stale",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "lending",
+        "company": "Acme",
+        "units": [
+          "london",
+          "new-york"
+        ],
+        "effective_units": [
+          "london",
+          "new-york"
+        ],
+        "auth_mode": "application"
+      }
+    }
+  },
+  {
+    "id": "same-authorized-cache",
+    "description": "A matching authorization and query context permits reuse.",
+    "input": {
+      "identity": {
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "allowed_units": [
+          "london",
+          "new-york"
+        ],
+        "allowed_tools": [
+          "trading",
+          "lending",
+          "risk"
+        ],
+        "entitlement_version": "grants-42"
+      },
+      "tool": "lending",
+      "company": "Acme",
+      "requested_units": [
+        "new-york",
+        "london"
+      ],
+      "backend_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ],
+      "cache": {
+        "key": {
+          "human": "analyst-17",
+          "agent": "exposure-agent",
+          "entitlement_version": "grants-42",
+          "policy_version": "exposure-policy-v3",
+          "tool": "lending",
+          "company": "Acme",
+          "units": [
+            "london",
+            "new-york"
+          ]
+        },
+        "rows": [
+          {
+            "unit": "london",
+            "company": "Acme",
+            "exposure_usd": 120000
+          },
+          {
+            "unit": "new-york",
+            "company": "Acme",
+            "exposure_usd": 230000
+          }
+        ]
+      }
+    },
+    "expect": {
+      "forwarded": false,
+      "model_rows": [
+        {
+          "unit": "london",
+          "company": "Acme",
+          "exposure_usd": 120000
+        },
+        {
+          "unit": "new-york",
+          "company": "Acme",
+          "exposure_usd": 230000
+        }
+      ],
+      "audit": {
+        "reason": "allowed",
+        "source": "cache",
+        "cache_status": "hit",
+        "human": "analyst-17",
+        "agent": "exposure-agent",
+        "policy_version": "exposure-policy-v3",
+        "entitlement_version": "grants-42",
+        "tool": "lending",
+        "company": "Acme",
+        "units": [
+          "london",
+          "new-york"
+        ],
+        "effective_units": [
+          "london",
+          "new-york"
+        ],
+        "auth_mode": "application"
+      }
+    }
+  }
+]

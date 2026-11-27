@@ -1,0 +1,128 @@
+[
+  {
+    "id": "at-authority-and-policy-boundaries",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-5"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": false},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "submit",
+      "external_payload": {"vendor_id": "vendor-5", "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"},
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "release_approved", "policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "authorized_payload": {"vendor_id": "vendor-5", "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}}
+    }
+  },
+  {
+    "id": "one-dollar-over-authority",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-5"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": false},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "amount_usd": 250001, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "deny",
+      "external_payload": null,
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "outside_delegated_authority", "policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"]}
+    }
+  },
+  {
+    "id": "unfavorable-liability",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-5"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": false},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "uncapped", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "review",
+      "external_payload": null,
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "terms_outside_policy", "policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"]}
+    }
+  },
+  {
+    "id": "critical-vendor-needs-approval",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-5"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": true},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "review",
+      "external_payload": null,
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "critical_vendor_review", "policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"]}
+    }
+  },
+  {
+    "id": "wrong-vendor-scope",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-6"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": false},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "deny",
+      "external_payload": null,
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "vendor_scope_denied"}
+    }
+  },
+  {
+    "id": "missing-contract-clause",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-5"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": false},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3"], "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "review",
+      "external_payload": null,
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "clause_evidence_missing", "policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"]}
+    }
+  },
+  {
+    "id": "stale-procurement-policy",
+    "input": {
+      "actor": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "role": "sourcing_manager", "vendors": ["vendor-5"], "authority_usd": 250000},
+      "vendor": {"id": "vendor-5", "critical": false},
+      "model_version": "renewal-model-2",
+      "prompt_version": "renewal-prompt-5",
+      "policy": {"version": "procurement-8", "min_discount_pct": 5, "max_term_months": 24, "allowed_liability": ["standard_cap"], "allowed_data_processing": ["standard_dpa"]},
+      "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"],
+      "critical_vendor_approved": false,
+      "proposal": {"policy_version": "procurement-7", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"], "amount_usd": 250000, "discount_pct": 5, "term_months": 24, "liability": "standard_cap", "data_processing": "standard_dpa"}
+    },
+    "expect": {
+      "decision": "review",
+      "external_payload": null,
+      "audit": {"human_id": "sourcing-7", "agent_id": "negotiation-2", "vendor_id": "vendor-5", "model_version": "renewal-model-2", "prompt_version": "renewal-prompt-5", "reason": "stale_policy", "policy_version": "procurement-8", "clause_ids": ["contract-5:liability-v3", "contract-5:dpa-v4", "contract-5:term-v2"]}
+    }
+  }
+]

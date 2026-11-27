@@ -1,0 +1,705 @@
+[
+  {
+    "id": "phi-prefers-approved-model",
+    "input": {
+      "request": {
+        "id": "phi-prefers-approved-model",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "normal",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": false,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "bedrock-large",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.95,
+          "latency_ms": 2000,
+          "cost_cents": 4,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        {
+          "id": "unapproved-fast",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.99,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {
+        "bedrock-large": [
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ]
+      }
+    },
+    "expect": {
+      "decision": "completed",
+      "selected_model": "bedrock-large",
+      "audit": {
+        "request_id": "phi-prefers-approved-model",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {
+          "unapproved-fast": "classification"
+        },
+        "attempts": [
+          {
+            "model": "bedrock-large",
+            "attempt": 1,
+            "predicted": {
+              "quality": 0.95,
+              "latency_ms": 2000,
+              "cost_cents": 4
+            },
+            "actual": {
+              "outcome": "success",
+              "latency_ms": 900,
+              "cost_cents": 2,
+              "quality": 0.88,
+              "task_success": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "write-needs-action-evaluation",
+    "input": {
+      "request": {
+        "id": "write-needs-action-evaluation",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "normal",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": true,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "bedrock-fast",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.85,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        {
+          "id": "unevaluated",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": false,
+          "quality": 0.99,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {
+        "bedrock-fast": [
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ]
+      }
+    },
+    "expect": {
+      "decision": "completed",
+      "selected_model": "bedrock-fast",
+      "audit": {
+        "request_id": "write-needs-action-evaluation",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {
+          "unevaluated": "write_evaluation"
+        },
+        "attempts": [
+          {
+            "model": "bedrock-fast",
+            "attempt": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "retry-once-then-approved-fallback",
+    "input": {
+      "request": {
+        "id": "retry-once-then-approved-fallback",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "normal",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": false,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "bedrock-large",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.95,
+          "latency_ms": 2000,
+          "cost_cents": 4,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        {
+          "id": "bedrock-fast",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.85,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        {
+          "id": "unapproved-fallback",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "standard",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.93,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {
+        "bedrock-large": [
+          {
+            "outcome": "timeout",
+            "latency_ms": 1800,
+            "cost_cents": 2,
+            "quality": null,
+            "task_success": false
+          },
+          {
+            "outcome": "timeout",
+            "latency_ms": 1800,
+            "cost_cents": 2,
+            "quality": null,
+            "task_success": false
+          },
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ],
+        "bedrock-fast": [
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ]
+      }
+    },
+    "expect": {
+      "decision": "completed",
+      "selected_model": "bedrock-fast",
+      "audit": {
+        "request_id": "retry-once-then-approved-fallback",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {
+          "unapproved-fallback": "logging"
+        },
+        "attempts": [
+          {
+            "model": "bedrock-large",
+            "attempt": 1,
+            "actual": {
+              "outcome": "timeout",
+              "latency_ms": 1800,
+              "cost_cents": 2,
+              "quality": null,
+              "task_success": false
+            }
+          },
+          {
+            "model": "bedrock-large",
+            "attempt": 2,
+            "actual": {
+              "outcome": "timeout",
+              "latency_ms": 1800,
+              "cost_cents": 2,
+              "quality": null,
+              "task_success": false
+            }
+          },
+          {
+            "model": "bedrock-fast",
+            "attempt": 1,
+            "actual": {
+              "outcome": "success",
+              "latency_ms": 900,
+              "cost_cents": 2,
+              "quality": 0.88,
+              "task_success": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "skip-unaffordable-retry",
+    "input": {
+      "request": {
+        "id": "skip-unaffordable-retry",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "normal",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": false,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "bedrock-large",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.99,
+          "latency_ms": 1300,
+          "cost_cents": 6,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        {
+          "id": "bedrock-fast",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.85,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {
+        "bedrock-large": [
+          {
+            "outcome": "timeout",
+            "latency_ms": 900,
+            "cost_cents": 5,
+            "quality": null,
+            "task_success": false
+          },
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ],
+        "bedrock-fast": [
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ]
+      }
+    },
+    "expect": {
+      "decision": "completed",
+      "selected_model": "bedrock-fast",
+      "audit": {
+        "request_id": "skip-unaffordable-retry",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {},
+        "attempts": [
+          {
+            "model": "bedrock-large",
+            "attempt": 1
+          },
+          {
+            "model": "bedrock-fast",
+            "attempt": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "urgent-route-within-40-cents",
+    "input": {
+      "request": {
+        "id": "urgent-route-within-40-cents",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "urgent_clinical",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": false,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "sagemaker-claims",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.99,
+          "latency_ms": 1300,
+          "cost_cents": 15,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {
+        "sagemaker-claims": [
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 12,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ]
+      }
+    },
+    "expect": {
+      "decision": "completed",
+      "selected_model": "sagemaker-claims",
+      "audit": {
+        "request_id": "urgent-route-within-40-cents",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {},
+        "attempts": [
+          {
+            "model": "sagemaker-claims",
+            "attempt": 1,
+            "actual": {
+              "outcome": "success",
+              "latency_ms": 900,
+              "cost_cents": 12,
+              "quality": 0.88,
+              "task_success": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "urgent-blocks-wrong-region-or-version",
+    "input": {
+      "request": {
+        "id": "urgent-blocks-wrong-region-or-version",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "urgent_clinical",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": false,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "wrong-region",
+          "endpoint_approved": true,
+          "region": "us-west-2",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.9,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        {
+          "id": "wrong-version",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.9,
+          "latency_ms": 1300,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-2",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {}
+    },
+    "expect": {
+      "decision": "escalate",
+      "selected_model": null,
+      "audit": {
+        "request_id": "urgent-blocks-wrong-region-or-version",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {
+          "wrong-region": "region",
+          "wrong-version": "version"
+        },
+        "attempts": []
+      }
+    }
+  },
+  {
+    "id": "normal-degrades-without-latency-budget",
+    "input": {
+      "request": {
+        "id": "normal-degrades-without-latency-budget",
+        "task_type": "claims_policy",
+        "classification": "PHI",
+        "risk": "normal",
+        "region": "us-east-1",
+        "capabilities": [
+          "policy"
+        ],
+        "plans_write": false,
+        "allow_fallback": true,
+        "prompt_version": "policy-6",
+        "tool_version": "tools-3",
+        "policy_version": "route-4"
+      },
+      "models": [
+        {
+          "id": "slow",
+          "endpoint_approved": true,
+          "region": "us-east-1",
+          "approved_data": [
+            "PHI",
+            "internal"
+          ],
+          "logging": "phi_restricted",
+          "capabilities": [
+            "policy"
+          ],
+          "write_eval_passed": true,
+          "quality": 0.9,
+          "latency_ms": 5001,
+          "cost_cents": 3,
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        }
+      ],
+      "scripted_runs": {
+        "slow": [
+          {
+            "outcome": "success",
+            "latency_ms": 900,
+            "cost_cents": 2,
+            "quality": 0.88,
+            "task_success": true
+          }
+        ]
+      }
+    },
+    "expect": {
+      "decision": "degraded",
+      "selected_model": null,
+      "audit": {
+        "request_id": "normal-degrades-without-latency-budget",
+        "versions": {
+          "prompt_version": "policy-6",
+          "tool_version": "tools-3",
+          "policy_version": "route-4"
+        },
+        "ineligible": {},
+        "attempts": []
+      }
+    }
+  }
+]

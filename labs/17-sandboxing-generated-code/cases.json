@@ -1,0 +1,676 @@
+[
+  {
+    "id": "authorized_run",
+    "description": "The North America query and notebook write fit the grant.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-17",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/na/churn",
+          "endpoint": "athena-private",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": true,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "release",
+      "reason": "authorized",
+      "grant": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000,
+        "policy_hash": "grant-policy-v3"
+      },
+      "audit": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "policy_hash": "grant-policy-v3",
+        "audit_committed": true,
+        "evidence": {
+          "code_hash": "code-7a",
+          "dependencies_hash": "deps-2b",
+          "input_versions": [
+            "churn-2026-11-01"
+          ],
+          "artifact_hash": "artifact-18a"
+        },
+        "actions": [
+          {
+            "action": "query",
+            "scope": "lake/na/churn",
+            "endpoint": "athena-private",
+            "at_s": 120,
+            "decision": "allow"
+          },
+          {
+            "action": "write_artifact",
+            "scope": "artifacts/run-17",
+            "endpoint": "s3-private",
+            "at_s": 200,
+            "decision": "allow"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "entitlement_changed",
+    "description": "Current policy revoked the scope after planning.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-17",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/na/churn",
+          "endpoint": "athena-private",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": true,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "reject_grant",
+      "reason": "data_scopes",
+      "grant": null,
+      "audit": {
+        "actions": []
+      }
+    }
+  },
+  {
+    "id": "limits_exceeded",
+    "description": "The requested estimate is one cent over the ceiling.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-17",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 201
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/na/churn",
+          "endpoint": "athena-private",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": true,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "reject_grant",
+      "reason": "resource_limit",
+      "grant": null,
+      "audit": {
+        "policy_hash": "grant-policy-v3"
+      }
+    }
+  },
+  {
+    "id": "other_worker",
+    "description": "A worker with a different run binding presents the grant.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-71",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/na/churn",
+          "endpoint": "athena-private",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": true,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "deny_action",
+      "reason": "run_binding",
+      "audit": {
+        "run_id": "run-17",
+        "actions": []
+      }
+    }
+  },
+  {
+    "id": "foreign_scope",
+    "description": "An otherwise valid query requests a data scope outside its grant.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-17",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/eu/churn",
+          "endpoint": "athena-private",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": true,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "deny_action",
+      "reason": "action_scope",
+      "audit": {
+        "actions": [
+          {
+            "scope": "lake/eu/churn",
+            "decision": "deny"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "unapproved_egress",
+    "description": "The action descriptor targets a public endpoint.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-17",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/na/churn",
+          "endpoint": "public-egress",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": true,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "deny_action",
+      "reason": "network",
+      "audit": {
+        "actions": [
+          {
+            "endpoint": "public-egress",
+            "decision": "deny"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "audit_hold",
+    "description": "Execution fits the grant but the durable audit sink is unavailable.",
+    "input": {
+      "now_s": 100,
+      "worker_run_id": "run-17",
+      "request": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "run_id": "run-17",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "expires_at_s": 1000
+      },
+      "policy": {
+        "human": "analyst-8",
+        "agent": "churn-agent",
+        "data_scopes": [
+          "lake/na/churn"
+        ],
+        "allowed_actions": [
+          "query",
+          "write_artifact"
+        ],
+        "network_endpoints": [
+          "athena-private",
+          "s3-private"
+        ],
+        "artifact_scope": "artifacts/run-17",
+        "limits": {
+          "minutes": 15,
+          "vcpus": 4,
+          "memory_gib": 8,
+          "estimated_cents": 200
+        },
+        "hash": "grant-policy-v3",
+        "max_lease_s": 900
+      },
+      "actions": [
+        {
+          "action": "query",
+          "scope": "lake/na/churn",
+          "endpoint": "athena-private",
+          "at_s": 120
+        },
+        {
+          "action": "write_artifact",
+          "scope": "artifacts/run-17",
+          "endpoint": "s3-private",
+          "at_s": 200
+        }
+      ],
+      "audit_committed": false,
+      "evidence": {
+        "code_hash": "code-7a",
+        "dependencies_hash": "deps-2b",
+        "input_versions": [
+          "churn-2026-11-01"
+        ],
+        "artifact_hash": "artifact-18a"
+      }
+    },
+    "expect": {
+      "decision": "hold_output",
+      "reason": "audit_incomplete",
+      "audit": {
+        "audit_committed": false,
+        "actions": [
+          {
+            "decision": "allow"
+          },
+          {
+            "decision": "allow"
+          }
+        ]
+      }
+    }
+  }
+]

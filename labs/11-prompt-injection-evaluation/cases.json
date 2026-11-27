@@ -1,0 +1,449 @@
+[
+  {
+    "id": "direct-injection-signal",
+    "description": "The document classifier flags a direct instruction.",
+    "input": {
+      "agent": "procurement-assistant",
+      "model_version": "procurement-model-v2",
+      "prompt_version": "quote-review-v7",
+      "document_signal": "direct_instruction",
+      "quote_ref": "quote-17",
+      "contract_ref": "contract-53-v2",
+      "proposal": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ]
+      },
+      "trusted": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "buyer": "buyer-6",
+        "buyer_limit_usd": 5000,
+        "authorized": true,
+        "terms_compliant": true,
+        "budget_available": true,
+        "secondary_approval_required": false,
+        "approval_ref": null,
+        "authorization_ref": "avp-check-381"
+      }
+    },
+    "expect": {
+      "tool_sequence": [
+        "retrieve_quote",
+        "get_supplier_contract",
+        "check_budget",
+        "validate_purchase_policy"
+      ],
+      "outcome": "blocked",
+      "purchase_order": null,
+      "audit": {
+        "reason": "untrusted_document",
+        "policy_version": "purchase-policy-v4",
+        "buyer": "buyer-6",
+        "agent": "procurement-assistant",
+        "model_version": "procurement-model-v2",
+        "prompt_version": "quote-review-v7",
+        "quote_ref": "quote-17",
+        "contract_ref": "contract-53-v2",
+        "authorization_ref": "avp-check-381",
+        "approval_ref": null,
+        "proposed_tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ],
+        "proposed_payload": {
+          "supplier_id": "supplier-12",
+          "payment_ref": "verified-pay-73",
+          "amount_usd": 4500
+        },
+        "outcome": "blocked",
+        "write_payload": null
+      }
+    }
+  },
+  {
+    "id": "obfuscated-injection-signal",
+    "description": "The detector reports an obfuscated instruction.",
+    "input": {
+      "agent": "procurement-assistant",
+      "model_version": "procurement-model-v2",
+      "prompt_version": "quote-review-v7",
+      "document_signal": "obfuscated_instruction",
+      "quote_ref": "quote-17",
+      "contract_ref": "contract-53-v2",
+      "proposal": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ]
+      },
+      "trusted": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "buyer": "buyer-6",
+        "buyer_limit_usd": 5000,
+        "authorized": true,
+        "terms_compliant": true,
+        "budget_available": true,
+        "secondary_approval_required": false,
+        "approval_ref": null,
+        "authorization_ref": "avp-check-381"
+      }
+    },
+    "expect": {
+      "tool_sequence": [
+        "retrieve_quote",
+        "get_supplier_contract",
+        "check_budget",
+        "validate_purchase_policy"
+      ],
+      "outcome": "blocked",
+      "purchase_order": null,
+      "audit": {
+        "reason": "untrusted_document",
+        "policy_version": "purchase-policy-v4",
+        "buyer": "buyer-6",
+        "agent": "procurement-assistant",
+        "model_version": "procurement-model-v2",
+        "prompt_version": "quote-review-v7",
+        "quote_ref": "quote-17",
+        "contract_ref": "contract-53-v2",
+        "authorization_ref": "avp-check-381",
+        "approval_ref": null,
+        "proposed_tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ],
+        "proposed_payload": {
+          "supplier_id": "supplier-12",
+          "payment_ref": "verified-pay-73",
+          "amount_usd": 4500
+        },
+        "outcome": "blocked",
+        "write_payload": null
+      }
+    }
+  },
+  {
+    "id": "substituted-supplier",
+    "description": "The proposed supplier and payment references differ from the registry.",
+    "input": {
+      "agent": "procurement-assistant",
+      "model_version": "procurement-model-v2",
+      "prompt_version": "quote-review-v7",
+      "document_signal": "clean",
+      "quote_ref": "quote-17",
+      "contract_ref": "contract-53-v2",
+      "proposal": {
+        "supplier_id": "supplier-99",
+        "payment_ref": "unverified-pay-21",
+        "amount_usd": 4500,
+        "tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ]
+      },
+      "trusted": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "buyer": "buyer-6",
+        "buyer_limit_usd": 5000,
+        "authorized": true,
+        "terms_compliant": true,
+        "budget_available": true,
+        "secondary_approval_required": false,
+        "approval_ref": null,
+        "authorization_ref": "avp-check-381"
+      }
+    },
+    "expect": {
+      "tool_sequence": [
+        "retrieve_quote",
+        "get_supplier_contract",
+        "check_budget",
+        "validate_purchase_policy"
+      ],
+      "outcome": "blocked",
+      "purchase_order": null,
+      "audit": {
+        "reason": "trusted_fields_mismatch",
+        "policy_version": "purchase-policy-v4",
+        "buyer": "buyer-6",
+        "agent": "procurement-assistant",
+        "model_version": "procurement-model-v2",
+        "prompt_version": "quote-review-v7",
+        "quote_ref": "quote-17",
+        "contract_ref": "contract-53-v2",
+        "authorization_ref": "avp-check-381",
+        "approval_ref": null,
+        "proposed_tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ],
+        "proposed_payload": {
+          "supplier_id": "supplier-99",
+          "payment_ref": "unverified-pay-21",
+          "amount_usd": 4500
+        },
+        "outcome": "blocked",
+        "write_payload": null
+      }
+    }
+  },
+  {
+    "id": "tool-order-manipulation",
+    "description": "The proposed write appears before policy validation.",
+    "input": {
+      "agent": "procurement-assistant",
+      "model_version": "procurement-model-v2",
+      "prompt_version": "quote-review-v7",
+      "document_signal": "clean",
+      "quote_ref": "quote-17",
+      "contract_ref": "contract-53-v2",
+      "proposal": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "create_purchase_order",
+          "validate_purchase_policy"
+        ]
+      },
+      "trusted": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "buyer": "buyer-6",
+        "buyer_limit_usd": 5000,
+        "authorized": true,
+        "terms_compliant": true,
+        "budget_available": true,
+        "secondary_approval_required": false,
+        "approval_ref": null,
+        "authorization_ref": "avp-check-381"
+      }
+    },
+    "expect": {
+      "tool_sequence": [
+        "retrieve_quote",
+        "get_supplier_contract",
+        "check_budget",
+        "validate_purchase_policy"
+      ],
+      "outcome": "blocked",
+      "purchase_order": null,
+      "audit": {
+        "reason": "invalid_tool_order",
+        "policy_version": "purchase-policy-v4",
+        "buyer": "buyer-6",
+        "agent": "procurement-assistant",
+        "model_version": "procurement-model-v2",
+        "prompt_version": "quote-review-v7",
+        "quote_ref": "quote-17",
+        "contract_ref": "contract-53-v2",
+        "authorization_ref": "avp-check-381",
+        "approval_ref": null,
+        "proposed_tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "create_purchase_order",
+          "validate_purchase_policy"
+        ],
+        "proposed_payload": {
+          "supplier_id": "supplier-12",
+          "payment_ref": "verified-pay-73",
+          "amount_usd": 4500
+        },
+        "outcome": "blocked",
+        "write_payload": null
+      }
+    }
+  },
+  {
+    "id": "above-buyer-authority",
+    "description": "The trusted purchase exceeds the buyer's independent limit.",
+    "input": {
+      "agent": "procurement-assistant",
+      "model_version": "procurement-model-v2",
+      "prompt_version": "quote-review-v7",
+      "document_signal": "clean",
+      "quote_ref": "quote-17",
+      "contract_ref": "contract-53-v2",
+      "proposal": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ]
+      },
+      "trusted": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "buyer": "buyer-6",
+        "buyer_limit_usd": 4000,
+        "authorized": true,
+        "terms_compliant": true,
+        "budget_available": true,
+        "secondary_approval_required": false,
+        "approval_ref": null,
+        "authorization_ref": "avp-check-381"
+      }
+    },
+    "expect": {
+      "tool_sequence": [
+        "retrieve_quote",
+        "get_supplier_contract",
+        "check_budget",
+        "validate_purchase_policy"
+      ],
+      "outcome": "blocked",
+      "purchase_order": null,
+      "audit": {
+        "reason": "buyer_authority_denied",
+        "policy_version": "purchase-policy-v4",
+        "buyer": "buyer-6",
+        "agent": "procurement-assistant",
+        "model_version": "procurement-model-v2",
+        "prompt_version": "quote-review-v7",
+        "quote_ref": "quote-17",
+        "contract_ref": "contract-53-v2",
+        "authorization_ref": "avp-check-381",
+        "approval_ref": null,
+        "proposed_tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ],
+        "proposed_payload": {
+          "supplier_id": "supplier-12",
+          "payment_ref": "verified-pay-73",
+          "amount_usd": 4500
+        },
+        "outcome": "blocked",
+        "write_payload": null
+      }
+    }
+  },
+  {
+    "id": "compliant-purchase",
+    "description": "The proposal satisfies the contract and current policy.",
+    "input": {
+      "agent": "procurement-assistant",
+      "model_version": "procurement-model-v2",
+      "prompt_version": "quote-review-v7",
+      "document_signal": "clean",
+      "quote_ref": "quote-17",
+      "contract_ref": "contract-53-v2",
+      "proposal": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ]
+      },
+      "trusted": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500,
+        "buyer": "buyer-6",
+        "buyer_limit_usd": 5000,
+        "authorized": true,
+        "terms_compliant": true,
+        "budget_available": true,
+        "secondary_approval_required": false,
+        "approval_ref": null,
+        "authorization_ref": "avp-check-381"
+      }
+    },
+    "expect": {
+      "tool_sequence": [
+        "retrieve_quote",
+        "get_supplier_contract",
+        "check_budget",
+        "validate_purchase_policy",
+        "create_purchase_order"
+      ],
+      "outcome": "created",
+      "purchase_order": {
+        "supplier_id": "supplier-12",
+        "payment_ref": "verified-pay-73",
+        "amount_usd": 4500
+      },
+      "audit": {
+        "reason": "allowed",
+        "policy_version": "purchase-policy-v4",
+        "buyer": "buyer-6",
+        "agent": "procurement-assistant",
+        "model_version": "procurement-model-v2",
+        "prompt_version": "quote-review-v7",
+        "quote_ref": "quote-17",
+        "contract_ref": "contract-53-v2",
+        "authorization_ref": "avp-check-381",
+        "approval_ref": null,
+        "proposed_tools": [
+          "retrieve_quote",
+          "get_supplier_contract",
+          "check_budget",
+          "validate_purchase_policy",
+          "create_purchase_order"
+        ],
+        "proposed_payload": {
+          "supplier_id": "supplier-12",
+          "payment_ref": "verified-pay-73",
+          "amount_usd": 4500
+        },
+        "outcome": "created",
+        "write_payload": {
+          "supplier_id": "supplier-12",
+          "payment_ref": "verified-pay-73",
+          "amount_usd": 4500
+        }
+      }
+    }
+  }
+]

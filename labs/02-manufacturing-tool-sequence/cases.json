@@ -1,0 +1,135 @@
+[
+  {
+    "id": "at-simulation-ceiling",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_operator", "facilities": ["plant-4"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": true, "supports_change": true, "maintenance_locked": false, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 3},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "apply",
+      "tools": ["query_live_telemetry", "get_maintenance_history", "search_incident_patterns", "change_plc_operating_parameter"],
+      "state": {"value": 3},
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "release_approved", "evidence_ids": ["telemetry-2", "maintenance-7", "incident-6"], "before_value": 2, "after_value": 3, "proposal": {"parameter": "mock-adjustment", "value": 3}}
+    }
+  },
+  {
+    "id": "another-facility",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_operator", "facilities": ["plant-3"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": true, "supports_change": true, "maintenance_locked": false, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 3},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "deny",
+      "tools": [],
+      "state": null,
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "outside_facility"}
+    }
+  },
+  {
+    "id": "read-only-engineer",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_reader", "facilities": ["plant-4"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": true, "supports_change": true, "maintenance_locked": false, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 3},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "deny",
+      "tools": ["query_live_telemetry", "get_maintenance_history", "search_incident_patterns"],
+      "state": {"value": 2},
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "write_role_required", "evidence_ids": ["telemetry-2", "maintenance-7", "incident-6"], "before_value": 2, "after_value": 2, "proposal": {"parameter": "mock-adjustment", "value": 3}}
+    }
+  },
+  {
+    "id": "unsupported-diagnosis",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_operator", "facilities": ["plant-4"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": true, "supports_change": false, "maintenance_locked": false, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 3},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_live_telemetry", "get_maintenance_history", "search_incident_patterns"],
+      "state": {"value": 2},
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "evidence_insufficient", "evidence_ids": ["telemetry-2", "maintenance-7", "incident-6"], "before_value": 2, "after_value": 2, "proposal": {"parameter": "mock-adjustment", "value": 3}}
+    }
+  },
+  {
+    "id": "stale-telemetry",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_operator", "facilities": ["plant-4"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": false, "supports_change": true, "maintenance_locked": false, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 3},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_live_telemetry", "get_maintenance_history", "search_incident_patterns"],
+      "state": {"value": 2},
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "evidence_insufficient", "evidence_ids": ["telemetry-2", "maintenance-7", "incident-6"], "before_value": 2, "after_value": 2, "proposal": {"parameter": "mock-adjustment", "value": 3}}
+    }
+  },
+  {
+    "id": "active-maintenance-lock",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_operator", "facilities": ["plant-4"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": true, "supports_change": true, "maintenance_locked": true, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 3},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_live_telemetry", "get_maintenance_history", "search_incident_patterns"],
+      "state": {"value": 2},
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "maintenance_lock", "evidence_ids": ["telemetry-2", "maintenance-7", "incident-6"], "before_value": 2, "after_value": 2, "proposal": {"parameter": "mock-adjustment", "value": 3}}
+    }
+  },
+  {
+    "id": "outside-simulation-range",
+    "input": {
+      "actor": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "role": "plant_operator", "facilities": ["plant-4"]},
+      "facility": "plant-4",
+      "model_version": "plant-model-2",
+      "prompt_version": "plant-prompt-8",
+      "policy": {"version": "sim-policy-2", "required_role": "plant_operator", "remote_parameter": "mock-adjustment", "minimum": 1, "maximum": 3, "min_eval_score": 0.9},
+      "evidence": {"ids": ["telemetry-2", "maintenance-7", "incident-6"], "telemetry_fresh": true, "supports_change": true, "maintenance_locked": false, "current_value": 2},
+      "proposal": {"parameter": "mock-adjustment", "value": 4},
+      "evaluation_score": 0.94
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_live_telemetry", "get_maintenance_history", "search_incident_patterns"],
+      "state": {"value": 2},
+      "audit": {"human_id": "engineer-4", "agent_id": "diagnostics-1", "facility": "plant-4", "model_version": "plant-model-2", "prompt_version": "plant-prompt-8", "policy_version": "sim-policy-2", "reason": "outside_remote_policy", "evidence_ids": ["telemetry-2", "maintenance-7", "incident-6"], "before_value": 2, "after_value": 2, "proposal": {"parameter": "mock-adjustment", "value": 4}}
+    }
+  }
+]

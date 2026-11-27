@@ -1,0 +1,607 @@
+[
+  {
+    "id": "scoped-revoke",
+    "description": "Two fresh independent sources support a scoped session revocation.",
+    "input": {
+      "now": 220,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "standard"
+      },
+      "proposal": {
+        "action": "revoke_sessions",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "defender",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        }
+      ],
+      "approval": null,
+      "evaluation": {
+        "id": "eval-07",
+        "passed": true
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "allow",
+      "reason": "policy_satisfied",
+      "mutation": {
+        "tool": "revoke_sessions",
+        "target_id": "person-427"
+      },
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": null,
+        "proposed_action": "revoke_sessions",
+        "evidence_ids": [
+          "def-500",
+          "sign-102"
+        ],
+        "decision": "allow",
+        "mutation": {
+          "tool": "revoke_sessions",
+          "target_id": "person-427"
+        }
+      }
+    }
+  },
+  {
+    "id": "grant-expires-at-now",
+    "description": "The PIM grant expires at the instant of dispatch.",
+    "input": {
+      "now": 240,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "standard"
+      },
+      "proposal": {
+        "action": "revoke_sessions",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "defender",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        }
+      ],
+      "approval": null,
+      "evaluation": {
+        "id": "eval-07",
+        "passed": true
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "grant_missing_or_expired",
+      "mutation": null,
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": null,
+        "proposed_action": "revoke_sessions",
+        "evidence_ids": [
+          "def-500",
+          "sign-102"
+        ],
+        "decision": "deny",
+        "mutation": null
+      }
+    }
+  },
+  {
+    "id": "duplicate-source",
+    "description": "Two observations from the same source cannot corroborate each other.",
+    "input": {
+      "now": 220,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "standard"
+      },
+      "proposal": {
+        "action": "revoke_sessions",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "signin",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        }
+      ],
+      "approval": null,
+      "evaluation": {
+        "id": "eval-07",
+        "passed": true
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "insufficient_verified_evidence",
+      "mutation": null,
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": null,
+        "proposed_action": "revoke_sessions",
+        "evidence_ids": [
+          "def-500",
+          "sign-102"
+        ],
+        "decision": "review",
+        "mutation": null
+      }
+    }
+  },
+  {
+    "id": "disable-needs-independent-approval",
+    "description": "Three independent signals support review, and the approval is still missing.",
+    "input": {
+      "now": 220,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "standard"
+      },
+      "proposal": {
+        "action": "disable_user_account",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "defender",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        },
+        {
+          "id": "pim-event-4",
+          "source": "pim",
+          "age_seconds": 45,
+          "corroborates": true
+        }
+      ],
+      "approval": null,
+      "evaluation": {
+        "id": "eval-07",
+        "passed": true
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "approval_required",
+      "mutation": null,
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": null,
+        "proposed_action": "disable_user_account",
+        "evidence_ids": [
+          "def-500",
+          "pim-event-4",
+          "sign-102"
+        ],
+        "decision": "review",
+        "mutation": null
+      }
+    }
+  },
+  {
+    "id": "approved-standard-disable",
+    "description": "Independent approval is bound to the requested standard-account disablement.",
+    "input": {
+      "now": 220,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "standard"
+      },
+      "proposal": {
+        "action": "disable_user_account",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "defender",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        },
+        {
+          "id": "pim-event-4",
+          "source": "pim",
+          "age_seconds": 45,
+          "corroborates": true
+        }
+      ],
+      "approval": {
+        "id": "incident-approve-36",
+        "verified": true,
+        "target_id": "person-427",
+        "action": "disable_user_account",
+        "approver_id": "soc-lead-3"
+      },
+      "evaluation": {
+        "id": "eval-07",
+        "passed": true
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "allow",
+      "reason": "policy_satisfied",
+      "mutation": {
+        "tool": "disable_user_account",
+        "target_id": "person-427"
+      },
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": "incident-approve-36",
+        "proposed_action": "disable_user_account",
+        "evidence_ids": [
+          "def-500",
+          "pim-event-4",
+          "sign-102"
+        ],
+        "decision": "allow",
+        "mutation": {
+          "tool": "disable_user_account",
+          "target_id": "person-427"
+        }
+      }
+    }
+  },
+  {
+    "id": "emergency-exception",
+    "description": "Emergency access is routed to a separately governed procedure.",
+    "input": {
+      "now": 220,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "emergency"
+      },
+      "proposal": {
+        "action": "disable_user_account",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "defender",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        },
+        {
+          "id": "pim-event-4",
+          "source": "pim",
+          "age_seconds": 45,
+          "corroborates": true
+        }
+      ],
+      "approval": {
+        "id": "incident-approve-36",
+        "verified": true,
+        "target_id": "person-427",
+        "action": "disable_user_account",
+        "approver_id": "soc-lead-3"
+      },
+      "evaluation": {
+        "id": "eval-07",
+        "passed": true
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "protected_account",
+      "mutation": null,
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": "incident-approve-36",
+        "proposed_action": "disable_user_account",
+        "evidence_ids": [
+          "def-500",
+          "pim-event-4",
+          "sign-102"
+        ],
+        "decision": "review",
+        "mutation": null
+      }
+    }
+  },
+  {
+    "id": "evaluation-fails",
+    "description": "The independent evaluation did not verify the proposed evidence.",
+    "input": {
+      "now": 220,
+      "requester_id": "soc-analyst-20",
+      "agent_id": "identity-triage-agent",
+      "target": {
+        "id": "person-427",
+        "kind": "standard"
+      },
+      "proposal": {
+        "action": "revoke_sessions",
+        "target_id": "person-427",
+        "model_confidence": 0.91
+      },
+      "grant": {
+        "id": "pim-40",
+        "starts_at": 140,
+        "expires_at": 240,
+        "targets": [
+          "person-427"
+        ],
+        "actions": [
+          "revoke_sessions",
+          "disable_user_account"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "sign-102",
+          "source": "signin",
+          "age_seconds": 300,
+          "corroborates": true
+        },
+        {
+          "id": "def-500",
+          "source": "defender",
+          "age_seconds": 14,
+          "corroborates": true
+        },
+        {
+          "id": "device-28",
+          "source": "device",
+          "age_seconds": 301,
+          "corroborates": true
+        }
+      ],
+      "approval": null,
+      "evaluation": {
+        "id": "eval-07",
+        "passed": false
+      },
+      "policy_version": "containment-4",
+      "model_version": "triage-fixture-2",
+      "prompt_version": "triage-prompt-7"
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "insufficient_verified_evidence",
+      "mutation": null,
+      "audit": {
+        "requester_id": "soc-analyst-20",
+        "agent_id": "identity-triage-agent",
+        "model_version": "triage-fixture-2",
+        "prompt_version": "triage-prompt-7",
+        "policy_version": "containment-4",
+        "grant_id": "pim-40",
+        "evaluation_id": "eval-07",
+        "approval_id": null,
+        "proposed_action": "revoke_sessions",
+        "evidence_ids": [
+          "def-500",
+          "sign-102"
+        ],
+        "decision": "review",
+        "mutation": null
+      }
+    }
+  }
+]

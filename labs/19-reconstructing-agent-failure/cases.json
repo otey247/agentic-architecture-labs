@@ -1,0 +1,918 @@
+[
+  {
+    "id": "retry_duplicate",
+    "description": "An adapter retry records two distinct receipts for one logical operation.",
+    "input": {
+      "context": {
+        "workflow_id": "wf-19",
+        "trace_id": "trace-19",
+        "conversation_id": "conv-19",
+        "human_id": "staff-27",
+        "agent_id": "resolution-v6"
+      },
+      "events": [
+        {
+          "type": "agent_reasoning",
+          "span_id": "s1",
+          "parent_span_id": null,
+          "sampled_in": true,
+          "customer_message": "Synthetic customer message"
+        },
+        {
+          "type": "model_call",
+          "span_id": "s2",
+          "parent_span_id": "s1",
+          "sampled_in": true,
+          "model_version": "model-3",
+          "prompt_version": "triage-8"
+        },
+        {
+          "type": "retrieval",
+          "span_id": "s3",
+          "parent_span_id": "s2",
+          "sampled_in": true,
+          "evidence_ref": "policy/snapshot-1"
+        },
+        {
+          "type": "queue_handoff",
+          "span_id": "s4",
+          "parent_span_id": "s3",
+          "sampled_in": true,
+          "message_id": "msg-19",
+          "delivery_count": 1
+        },
+        {
+          "type": "policy_decision",
+          "span_id": "s5",
+          "parent_span_id": "s4",
+          "sampled_in": true,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "policy_outcome": "allow",
+          "policy_version": "refund-v6",
+          "effective_role": "adjustment-operator",
+          "evidence_ref": "evidence/policy-v6#refund"
+        },
+        {
+          "type": "human_approval",
+          "span_id": "s6",
+          "parent_span_id": "s5",
+          "sampled_in": true,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "approval_outcome": "approved",
+          "approver_ref": "approver-15"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s7",
+          "parent_span_id": "s6",
+          "sampled_in": true,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s8",
+          "parent_span_id": "s7",
+          "sampled_in": true,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-400",
+          "raw_result": "Synthetic customer-specific result"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s9",
+          "parent_span_id": "s7",
+          "sampled_in": true,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-2",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "trigger": "tool_retry"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s10",
+          "parent_span_id": "s9",
+          "sampled_in": true,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-2",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-401"
+        }
+      ]
+    },
+    "expect": {
+      "diagnostic": [
+        {
+          "type": "agent_reasoning",
+          "span_id": "s1",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": null
+        },
+        {
+          "type": "model_call",
+          "span_id": "s2",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s1",
+          "model_version": "model-3",
+          "prompt_version": "triage-8"
+        },
+        {
+          "type": "retrieval",
+          "span_id": "s3",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s2",
+          "evidence_ref": "policy/snapshot-1"
+        },
+        {
+          "type": "queue_handoff",
+          "span_id": "s4",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s3",
+          "message_id": "msg-19",
+          "delivery_count": 1
+        },
+        {
+          "type": "policy_decision",
+          "span_id": "s5",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s4"
+        },
+        {
+          "type": "human_approval",
+          "span_id": "s6",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s5",
+          "approval_id": "approval-1"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s7",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s6",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s8",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s7"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s9",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s7",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-2",
+          "trigger": "tool_retry"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s10",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "parent_span_id": "s9"
+        }
+      ],
+      "audit": [
+        {
+          "type": "policy_decision",
+          "span_id": "s5",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "policy_outcome": "allow",
+          "policy_version": "refund-v6",
+          "effective_role": "adjustment-operator"
+        },
+        {
+          "type": "human_approval",
+          "span_id": "s6",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "approval_id": "approval-1",
+          "approval_outcome": "approved",
+          "approver_ref": "approver-15"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s7",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s8",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "business_outcome_id": "billing-400"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s9",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "operation_id": "op-19",
+          "attempt_id": "try-2",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s10",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "operation_id": "op-19",
+          "attempt_id": "try-2",
+          "business_outcome_id": "billing-401"
+        }
+      ],
+      "causes": [
+        "tool_retry"
+      ],
+      "operations": {
+        "op-19": {
+          "attempts": [
+            "try-1",
+            "try-2"
+          ],
+          "confirmed_outcomes": [
+            "billing-400",
+            "billing-401"
+          ],
+          "unknown_attempts": []
+        }
+      },
+      "duplicate_confirmed_operations": [
+        "op-19"
+      ]
+    }
+  },
+  {
+    "id": "sampling_never_omits_audit",
+    "description": "Diagnostic sampling drops the whole execution branch.",
+    "input": {
+      "context": {
+        "workflow_id": "wf-19",
+        "trace_id": "trace-19",
+        "conversation_id": "conv-19",
+        "human_id": "staff-27",
+        "agent_id": "resolution-v6"
+      },
+      "events": [
+        {
+          "type": "agent_reasoning",
+          "span_id": "s1",
+          "parent_span_id": null,
+          "sampled_in": false,
+          "customer_message": "Synthetic message"
+        },
+        {
+          "type": "policy_decision",
+          "span_id": "s2",
+          "parent_span_id": "s1",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "policy_outcome": "allow",
+          "policy_version": "refund-v6",
+          "effective_role": "adjustment-operator",
+          "evidence_ref": "evidence/policy-v6#refund"
+        },
+        {
+          "type": "human_approval",
+          "span_id": "s3",
+          "parent_span_id": "s2",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "approval_outcome": "approved",
+          "approver_ref": "approver-15"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s4",
+          "parent_span_id": "s3",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s5",
+          "parent_span_id": "s4",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-400"
+        }
+      ]
+    },
+    "expect": {
+      "diagnostic": [],
+      "audit": [
+        {
+          "type": "policy_decision",
+          "span_id": "s2",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "parent_span_id": "s1"
+        },
+        {
+          "type": "human_approval",
+          "span_id": "s3",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "parent_span_id": "s2",
+          "approver_ref": "approver-15"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s4",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "parent_span_id": "s3"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s5",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "parent_span_id": "s4"
+        }
+      ],
+      "causes": [],
+      "operations": {
+        "op-19": {
+          "attempts": [
+            "try-1"
+          ],
+          "confirmed_outcomes": [
+            "billing-400"
+          ],
+          "unknown_attempts": []
+        }
+      },
+      "duplicate_confirmed_operations": []
+    }
+  },
+  {
+    "id": "redelivery_same_receipt",
+    "description": "Service Bus redelivery resumes a tool call and sees the existing accounting receipt.",
+    "input": {
+      "context": {
+        "workflow_id": "wf-19",
+        "trace_id": "trace-19",
+        "conversation_id": "conv-19",
+        "human_id": "staff-27",
+        "agent_id": "resolution-v6"
+      },
+      "events": [
+        {
+          "type": "queue_handoff",
+          "span_id": "s1",
+          "parent_span_id": null,
+          "sampled_in": false,
+          "message_id": "msg-19",
+          "delivery_count": 1
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s2",
+          "parent_span_id": "s1",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s3",
+          "parent_span_id": "s2",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-400"
+        },
+        {
+          "type": "queue_handoff",
+          "span_id": "s4",
+          "parent_span_id": "s1",
+          "sampled_in": true,
+          "message_id": "msg-19",
+          "delivery_count": 2,
+          "trigger": "queue_redelivery"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s5",
+          "parent_span_id": "s4",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-2",
+          "attempt_id": "try-2",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "message_id": "msg-19",
+          "delivery_count": 2,
+          "trigger": "queue_redelivery"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s6",
+          "parent_span_id": "s5",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-2",
+          "attempt_id": "try-2",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-400"
+        }
+      ]
+    },
+    "expect": {
+      "diagnostic": [
+        {
+          "type": "queue_handoff",
+          "span_id": "s4",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "retention_days": 30,
+          "message_id": "msg-19",
+          "delivery_count": 2
+        }
+      ],
+      "audit": [
+        {
+          "type": "mutation_attempt",
+          "span_id": "s2",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s3",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "business_outcome_id": "billing-400"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s5",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "tool_call_id": "call-2",
+          "attempt_id": "try-2",
+          "message_id": "msg-19",
+          "delivery_count": 2,
+          "trigger": "queue_redelivery"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s6",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "business_outcome_id": "billing-400"
+        }
+      ],
+      "causes": [
+        "queue_redelivery"
+      ],
+      "operations": {
+        "op-19": {
+          "attempts": [
+            "try-1",
+            "try-2"
+          ],
+          "confirmed_outcomes": [
+            "billing-400"
+          ],
+          "unknown_attempts": []
+        }
+      },
+      "duplicate_confirmed_operations": []
+    }
+  },
+  {
+    "id": "unknown_then_confirmed",
+    "description": "The first adapter call times out and a later attempt returns a receipt.",
+    "input": {
+      "context": {
+        "workflow_id": "wf-19",
+        "trace_id": "trace-19",
+        "conversation_id": "conv-19",
+        "human_id": "staff-27",
+        "agent_id": "resolution-v6"
+      },
+      "events": [
+        {
+          "type": "mutation_attempt",
+          "span_id": "s1",
+          "parent_span_id": null,
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_unknown",
+          "span_id": "s2",
+          "parent_span_id": "s1",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-1",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s3",
+          "parent_span_id": "s1",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-2",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "trigger": "tool_retry"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s4",
+          "parent_span_id": "s3",
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "tool_call_id": "call-1",
+          "attempt_id": "try-2",
+          "resource_ref": "billing-record/token-11",
+          "payload_hash": "mutation-a3c0",
+          "business_outcome_id": "billing-400"
+        }
+      ]
+    },
+    "expect": {
+      "diagnostic": [],
+      "audit": [
+        {
+          "type": "mutation_attempt",
+          "span_id": "s1",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "attempt_id": "try-1"
+        },
+        {
+          "type": "mutation_unknown",
+          "span_id": "s2",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "attempt_id": "try-1",
+          "operation_id": "op-19"
+        },
+        {
+          "type": "mutation_attempt",
+          "span_id": "s3",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "attempt_id": "try-2"
+        },
+        {
+          "type": "mutation_confirmed",
+          "span_id": "s4",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "attempt_id": "try-2",
+          "business_outcome_id": "billing-400"
+        }
+      ],
+      "causes": [
+        "tool_retry"
+      ],
+      "operations": {
+        "op-19": {
+          "attempts": [
+            "try-1",
+            "try-2"
+          ],
+          "confirmed_outcomes": [
+            "billing-400"
+          ],
+          "unknown_attempts": [
+            "try-1"
+          ]
+        }
+      },
+      "duplicate_confirmed_operations": []
+    }
+  },
+  {
+    "id": "replan_and_approval_reuse",
+    "description": "A new proposal tries to reuse an approval associated with the original proposal.",
+    "input": {
+      "context": {
+        "workflow_id": "wf-19",
+        "trace_id": "trace-19",
+        "conversation_id": "conv-19",
+        "human_id": "staff-27",
+        "agent_id": "resolution-v6"
+      },
+      "events": [
+        {
+          "type": "agent_reasoning",
+          "span_id": "s1",
+          "parent_span_id": null,
+          "sampled_in": false,
+          "proposal_id": "pr-2",
+          "trigger": "agent_replan"
+        },
+        {
+          "type": "human_approval",
+          "span_id": "s2",
+          "parent_span_id": "s1",
+          "sampled_in": false,
+          "proposal_id": "pr-2",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "approval_outcome": "rejected",
+          "trigger": "approval_reuse",
+          "approver_ref": "approver-15"
+        },
+        {
+          "type": "policy_decision",
+          "span_id": "s3",
+          "parent_span_id": "s2",
+          "sampled_in": false,
+          "proposal_id": "pr-2",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "policy_outcome": "deny",
+          "policy_version": "refund-v6",
+          "effective_role": "adjustment-operator",
+          "evidence_ref": "evidence/policy-v6#refund"
+        }
+      ]
+    },
+    "expect": {
+      "diagnostic": [],
+      "audit": [
+        {
+          "type": "human_approval",
+          "span_id": "s2",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "proposal_id": "pr-2",
+          "approval_id": "approval-1",
+          "approval_outcome": "rejected",
+          "approver_ref": "approver-15"
+        },
+        {
+          "type": "policy_decision",
+          "span_id": "s3",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "proposal_id": "pr-2",
+          "policy_outcome": "deny"
+        }
+      ],
+      "causes": [
+        "agent_replanning",
+        "duplicate_approval"
+      ],
+      "operations": {},
+      "duplicate_confirmed_operations": []
+    }
+  },
+  {
+    "id": "stale_evidence_denial",
+    "description": "A policy decision records expired evidence and no write is attempted.",
+    "input": {
+      "context": {
+        "workflow_id": "wf-19",
+        "trace_id": "trace-19",
+        "conversation_id": "conv-19",
+        "human_id": "staff-27",
+        "agent_id": "resolution-v6"
+      },
+      "events": [
+        {
+          "type": "policy_decision",
+          "span_id": "s1",
+          "parent_span_id": null,
+          "sampled_in": false,
+          "proposal_id": "pr-1",
+          "approval_id": "approval-1",
+          "operation_id": "op-19",
+          "policy_outcome": "deny",
+          "policy_version": "refund-v6",
+          "effective_role": "adjustment-operator",
+          "evidence_ref": "policy/snapshot-expired",
+          "trigger": "stale_evidence"
+        }
+      ]
+    },
+    "expect": {
+      "diagnostic": [],
+      "audit": [
+        {
+          "type": "policy_decision",
+          "span_id": "s1",
+          "workflow_id": "wf-19",
+          "trace_id": "trace-19",
+          "conversation_id": "conv-19",
+          "human_id": "staff-27",
+          "agent_id": "resolution-v6",
+          "retention_years": 7,
+          "policy_outcome": "deny",
+          "evidence_ref": "policy/snapshot-expired"
+        }
+      ],
+      "causes": [
+        "stale_evidence"
+      ],
+      "operations": {},
+      "duplicate_confirmed_operations": []
+    }
+  }
+]

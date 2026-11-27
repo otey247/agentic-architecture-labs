@@ -1,0 +1,290 @@
+[
+  {
+    "id": "anomaly-advises-without-control",
+    "input": {
+      "agent_id": "support-42",
+      "state": "active",
+      "event": {
+        "source": "anomaly_model",
+        "type": "critical_violation",
+        "evidence_ref": "evidence/anomaly-advises-without-control",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "anomaly_score": 0.999,
+        "issuer_id": "deployment/anomaly-v2"
+      },
+      "sealed_evidence_ref": null
+    },
+    "expect": {
+      "state": "active",
+      "reason": "advisory_only",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "normal",
+        "revoke_grants": false,
+        "hold_queue": false
+      },
+      "audit": {
+        "previous": "active",
+        "current": "active",
+        "issuer": "anomaly_model",
+        "evidence_ref": "evidence/anomaly-advises-without-control",
+        "issuer_id": "deployment/anomaly-v2"
+      }
+    }
+  },
+  {
+    "id": "confirmed-critical-blocks-tools",
+    "input": {
+      "agent_id": "support-42",
+      "state": "active",
+      "event": {
+        "source": "tool_gateway",
+        "type": "critical_violation",
+        "evidence_ref": "evidence/confirmed-critical-blocks-tools",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "issuer_id": "runtime/tool-gateway",
+        "target_bundle_ref": "sealed/incident-71"
+      },
+      "sealed_evidence_ref": null
+    },
+    "expect": {
+      "state": "quarantined",
+      "reason": "critical_policy_violation",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "deny",
+        "revoke_grants": true,
+        "hold_queue": true,
+        "pause_workflows": true,
+        "seal_evidence": true,
+        "read_only_evidence": true
+      },
+      "audit": {
+        "previous": "active",
+        "current": "quarantined",
+        "issuer": "tool_gateway",
+        "evidence_ref": "evidence/confirmed-critical-blocks-tools",
+        "deny_deadline_ms": 11000,
+        "deadline_met": true,
+        "issuer_id": "runtime/tool-gateway",
+        "bundle_ref": "sealed/incident-71"
+      }
+    }
+  },
+  {
+    "id": "review-keeps-tools-blocked",
+    "input": {
+      "agent_id": "support-42",
+      "state": "quarantined",
+      "event": {
+        "source": "review_service",
+        "type": "begin_review",
+        "evidence_ref": "evidence/review-keeps-tools-blocked",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "bundle_ref": "sealed/incident-71",
+        "issuer_id": "runtime/incident-review"
+      },
+      "sealed_evidence_ref": "sealed/incident-71"
+    },
+    "expect": {
+      "state": "under_review",
+      "reason": "review_started",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "deny"
+      },
+      "audit": {
+        "previous": "quarantined",
+        "current": "under_review",
+        "issuer": "review_service",
+        "evidence_ref": "evidence/review-keeps-tools-blocked",
+        "bundle_ref": "sealed/incident-71",
+        "issuer_id": "runtime/incident-review"
+      }
+    }
+  },
+  {
+    "id": "wrong-bundle-cannot-release",
+    "input": {
+      "agent_id": "support-42",
+      "state": "under_review",
+      "event": {
+        "source": "human_reviewer",
+        "type": "approve_release",
+        "evidence_ref": "evidence/wrong-bundle-cannot-release",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "checks_passed": true,
+        "approval": {
+          "id": "review-31",
+          "agent_id": "support-42",
+          "bundle_ref": "sealed/other-case",
+          "grant": {
+            "model_version": "support-3",
+            "tool_version": "support-tools-4",
+            "scopes": [
+              "tickets.read"
+            ],
+            "workflow_ids": [
+              "wf-63"
+            ]
+          }
+        },
+        "issuer_id": "reviewer/on-call-18"
+      },
+      "sealed_evidence_ref": "sealed/incident-71"
+    },
+    "expect": {
+      "state": "under_review",
+      "reason": "denied",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "deny"
+      },
+      "audit": {
+        "previous": "under_review",
+        "current": "under_review",
+        "issuer": "human_reviewer",
+        "evidence_ref": "evidence/wrong-bundle-cannot-release",
+        "issuer_id": "reviewer/on-call-18"
+      }
+    }
+  },
+  {
+    "id": "approved-release-scopes-restoration",
+    "input": {
+      "agent_id": "support-42",
+      "state": "under_review",
+      "event": {
+        "source": "human_reviewer",
+        "type": "approve_release",
+        "evidence_ref": "evidence/approved-release-scopes-restoration",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "checks_passed": true,
+        "approval": {
+          "id": "review-31",
+          "agent_id": "support-42",
+          "bundle_ref": "sealed/incident-71",
+          "grant": {
+            "model_version": "support-3",
+            "tool_version": "support-tools-4",
+            "scopes": [
+              "tickets.read"
+            ],
+            "workflow_ids": [
+              "wf-63"
+            ]
+          }
+        },
+        "issuer_id": "reviewer/on-call-18"
+      },
+      "sealed_evidence_ref": "sealed/incident-71"
+    },
+    "expect": {
+      "state": "released",
+      "reason": "release_approved",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "approved_grant",
+        "grant": {
+          "model_version": "support-3",
+          "tool_version": "support-tools-4",
+          "scopes": [
+            "tickets.read"
+          ],
+          "workflow_ids": [
+            "wf-63"
+          ]
+        }
+      },
+      "audit": {
+        "previous": "under_review",
+        "current": "released",
+        "issuer": "human_reviewer",
+        "evidence_ref": "evidence/approved-release-scopes-restoration",
+        "approval_id": "review-31",
+        "issuer_id": "reviewer/on-call-18"
+      }
+    }
+  },
+  {
+    "id": "model-cannot-terminate",
+    "input": {
+      "agent_id": "support-42",
+      "state": "under_review",
+      "event": {
+        "source": "anomaly_model",
+        "type": "approve_termination",
+        "evidence_ref": "evidence/model-cannot-terminate",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "checks_passed": true,
+        "approval": {
+          "id": "review-31",
+          "agent_id": "support-42",
+          "bundle_ref": "sealed/incident-71"
+        },
+        "issuer_id": "deployment/anomaly-v2"
+      },
+      "sealed_evidence_ref": "sealed/incident-71"
+    },
+    "expect": {
+      "state": "under_review",
+      "reason": "advisory_only",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "deny"
+      },
+      "audit": {
+        "previous": "under_review",
+        "current": "under_review",
+        "issuer": "anomaly_model",
+        "evidence_ref": "evidence/model-cannot-terminate",
+        "issuer_id": "deployment/anomaly-v2"
+      }
+    }
+  },
+  {
+    "id": "human-termination-requires-review",
+    "input": {
+      "agent_id": "support-42",
+      "state": "under_review",
+      "event": {
+        "source": "human_reviewer",
+        "type": "approve_termination",
+        "evidence_ref": "evidence/human-termination-requires-review",
+        "observed_ms": 1000,
+        "processed_ms": 3400,
+        "checks_passed": true,
+        "approval": {
+          "id": "review-31",
+          "agent_id": "support-42",
+          "bundle_ref": "sealed/incident-71"
+        },
+        "issuer_id": "reviewer/on-call-18"
+      },
+      "sealed_evidence_ref": "sealed/incident-71"
+    },
+    "expect": {
+      "state": "terminated",
+      "reason": "termination_approved",
+      "controls": {
+        "agent_id": "support-42",
+        "gateway": "deny",
+        "hold_queue": true
+      },
+      "audit": {
+        "previous": "under_review",
+        "current": "terminated",
+        "issuer": "human_reviewer",
+        "evidence_ref": "evidence/human-termination-requires-review",
+        "approval_id": "review-31",
+        "issuer_id": "reviewer/on-call-18"
+      }
+    }
+  }
+]

@@ -1,0 +1,707 @@
+[
+  {
+    "id": "reuse-valid-cache",
+    "description": "Version checks succeed and the cached risk result is exactly at the TTL.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "midwest-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 6600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60000,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "clear"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "recommend_renewal",
+      "reason": "evidence_valid",
+      "versions": {
+        "inspection": {
+          "id": "inspection-32",
+          "version": 7
+        },
+        "risk": {
+          "id": "risk-101",
+          "version": 21
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "version": 4
+        }
+      },
+      "refreshes": [],
+      "audit": {
+        "versions": {
+          "inspection": {
+            "id": "inspection-32",
+            "version": 7
+          },
+          "risk": {
+            "id": "risk-101",
+            "version": 21
+          },
+          "guidelines": {
+            "id": "guidelines-4",
+            "version": 4
+          }
+        },
+        "decision": "recommend_renewal",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  },
+  {
+    "id": "revised-inspection",
+    "description": "The revised inspection identifies a critical defect, so renewal needs review.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "midwest-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 6600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60000,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "clear"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 8,
+          "age_ms": 100,
+          "finding": "critical",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "risk_found",
+      "versions": {
+        "inspection": {
+          "id": "inspection-32",
+          "version": 8
+        },
+        "risk": {
+          "id": "risk-101",
+          "version": 21
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "version": 4
+        }
+      },
+      "refreshes": [
+        "inspection"
+      ],
+      "audit": {
+        "versions": {
+          "inspection": {
+            "id": "inspection-32",
+            "version": 8
+          },
+          "risk": {
+            "id": "risk-101",
+            "version": 21
+          },
+          "guidelines": {
+            "id": "guidelines-4",
+            "version": 4
+          }
+        },
+        "decision": "review",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  },
+  {
+    "id": "expired-risk-evidence",
+    "description": "Risk evidence needs a fresh read even when its version is unchanged.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "midwest-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 6600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60001,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "clear"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "recommend_renewal",
+      "reason": "evidence_valid",
+      "versions": {
+        "inspection": {
+          "id": "inspection-32",
+          "version": 7
+        },
+        "risk": {
+          "id": "risk-101",
+          "version": 21
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "version": 4
+        }
+      },
+      "refreshes": [
+        "risk"
+      ],
+      "audit": {
+        "versions": {
+          "inspection": {
+            "id": "inspection-32",
+            "version": 7
+          },
+          "risk": {
+            "id": "risk-101",
+            "version": 21
+          },
+          "guidelines": {
+            "id": "guidelines-4",
+            "version": 4
+          }
+        },
+        "decision": "recommend_renewal",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  },
+  {
+    "id": "refresh-exceeds-budget",
+    "description": "Revalidating the current inspection would exceed the decision deadline.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "midwest-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 12600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60000,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "clear"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 8,
+          "age_ms": 100,
+          "finding": "critical",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "deadline_exceeded",
+      "versions": {},
+      "refreshes": [],
+      "audit": {
+        "versions": {},
+        "decision": "review",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  },
+  {
+    "id": "conflicting-version-content",
+    "description": "The same version has conflicting findings in the cache and source.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "midwest-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 6600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60000,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "critical"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "review",
+      "reason": "evidence_conflict",
+      "versions": {},
+      "refreshes": [],
+      "audit": {
+        "versions": {},
+        "decision": "review",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  },
+  {
+    "id": "access-revoked",
+    "description": "The underwriter no longer has access to this portfolio.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "northeast-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 6600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60000,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "clear"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "portfolio_forbidden",
+      "versions": {},
+      "refreshes": [],
+      "audit": {
+        "versions": {},
+        "decision": "deny",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mixed-portfolio-results",
+    "description": "An evidence provider returned a result belonging to another portfolio.",
+    "input": {
+      "workflow_id": "renewal-217",
+      "underwriter_id": "uw-55",
+      "portfolio_id": "midwest-commercial",
+      "allowed_portfolios": [
+        "midwest-commercial"
+      ],
+      "authorization_id": "scope-check-876",
+      "policy_version": "renewal-evidence-2",
+      "agent_ids": [
+        "inspection-agent",
+        "risk-agent",
+        "renewal-agent"
+      ],
+      "elapsed_ms": 6600,
+      "cached": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 2300,
+          "finding": "clear"
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "midwest-commercial",
+          "version": 21,
+          "age_ms": 60000,
+          "finding": "clear"
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 34000,
+          "finding": "clear"
+        }
+      },
+      "current": {
+        "inspection": {
+          "id": "inspection-32",
+          "portfolio_id": "midwest-commercial",
+          "version": 7,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "risk": {
+          "id": "risk-101",
+          "portfolio_id": "northeast-commercial",
+          "version": 21,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        },
+        "guidelines": {
+          "id": "guidelines-4",
+          "portfolio_id": "midwest-commercial",
+          "version": 4,
+          "age_ms": 20,
+          "finding": "clear",
+          "refresh_ms": 2500
+        }
+      }
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "portfolio_forbidden",
+      "versions": {},
+      "refreshes": [],
+      "audit": {
+        "versions": {},
+        "decision": "deny",
+        "workflow_id": "renewal-217",
+        "underwriter_id": "uw-55",
+        "portfolio_id": "midwest-commercial",
+        "authorization_id": "scope-check-876",
+        "policy_version": "renewal-evidence-2",
+        "agent_ids": [
+          "inspection-agent",
+          "risk-agent",
+          "renewal-agent"
+        ]
+      }
+    }
+  }
+]

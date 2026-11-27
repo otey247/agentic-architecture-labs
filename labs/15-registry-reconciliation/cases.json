@@ -1,0 +1,384 @@
+[
+  {
+    "id": "resource-rename",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "name": "claims-assistant-renamed",
+        "owner": "claims-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-19",
+        "lineage_verified": true,
+        "related_resource_ids": [
+          "iam://shared-claims-runtime"
+        ],
+        "verified": true,
+        "observed_at": 900,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": "agent-001",
+        "score": 0.61
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "auto_link",
+      "reason": "exact_resource",
+      "audit": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": "agent-001",
+        "observed_at": 900,
+        "policy_version": "registry-4",
+        "match_basis": "exact_resource",
+        "owner_source": "ownership_directory"
+      },
+      "registry_id": "agent-001"
+    }
+  },
+  {
+    "id": "redeploy-with-verified-lineage",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "vertex://claims-prod/deploy-002",
+        "name": "claims-assistant-renamed",
+        "owner": "claims-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-19",
+        "lineage_verified": true,
+        "related_resource_ids": [
+          "iam://shared-claims-runtime"
+        ],
+        "verified": true,
+        "observed_at": 900,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": "agent-001",
+        "score": 0.61
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "auto_link",
+      "reason": "verified_lineage",
+      "audit": {
+        "resource_id": "vertex://claims-prod/deploy-002",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": "agent-001",
+        "observed_at": 900,
+        "policy_version": "registry-4",
+        "match_basis": "verified_lineage",
+        "registry_evidence_ref": "registry-snapshot#001"
+      },
+      "registry_id": "agent-001"
+    }
+  },
+  {
+    "id": "shared-identity-and-high-model-score",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "vertex://claims-prod/deploy-002",
+        "name": "claims-assistant-renamed",
+        "owner": "claims-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-19",
+        "lineage_verified": false,
+        "related_resource_ids": [
+          "iam://shared-claims-runtime"
+        ],
+        "verified": true,
+        "observed_at": 900,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": "agent-001",
+        "score": 0.99
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "request_review",
+      "reason": "no_authoritative_link",
+      "audit": {
+        "resource_id": "vertex://claims-prod/deploy-002",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": "agent-001",
+        "observed_at": 900,
+        "policy_version": "registry-4",
+        "semantic_score": 0.99
+      },
+      "registry_id": "agent-001"
+    }
+  },
+  {
+    "id": "exact-asset-with-owner-conflict",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "name": "claims-assistant-renamed",
+        "owner": "finance-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-19",
+        "lineage_verified": true,
+        "related_resource_ids": [
+          "iam://shared-claims-runtime"
+        ],
+        "verified": true,
+        "observed_at": 900,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": "agent-001",
+        "score": 0.61
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "request_review",
+      "reason": "ownership_or_environment_conflict",
+      "audit": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": "agent-001",
+        "observed_at": 900,
+        "policy_version": "registry-4",
+        "owner": "finance-platform"
+      },
+      "registry_id": "agent-001"
+    }
+  },
+  {
+    "id": "new-verified-workload",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "run://finance-prod/runtime-90",
+        "name": "claims-assistant-renamed",
+        "owner": "finance-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-39",
+        "lineage_verified": true,
+        "related_resource_ids": [],
+        "verified": true,
+        "observed_at": 900,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": null,
+        "score": 0.02
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "create_candidate",
+      "reason": "verified_unregistered_resource",
+      "audit": {
+        "resource_id": "run://finance-prod/runtime-90",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": null,
+        "observed_at": 900,
+        "policy_version": "registry-4"
+      },
+      "registry_id": null
+    }
+  },
+  {
+    "id": "unverified-observation",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "name": "claims-assistant-renamed",
+        "owner": "claims-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-19",
+        "lineage_verified": true,
+        "related_resource_ids": [
+          "iam://shared-claims-runtime"
+        ],
+        "verified": false,
+        "observed_at": 900,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": "agent-001",
+        "score": 0.61
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "unverified_resource",
+      "audit": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": "agent-001",
+        "observed_at": 900,
+        "policy_version": "registry-4"
+      },
+      "registry_id": null
+    }
+  },
+  {
+    "id": "evidence-one-second-too-old",
+    "input": {
+      "now": 1000,
+      "max_age": 120,
+      "policy_version": "registry-4",
+      "observation": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "name": "claims-assistant-renamed",
+        "owner": "claims-platform",
+        "owner_source": "ownership_directory",
+        "environment": "prod",
+        "labels": {
+          "app": "claims-assistant"
+        },
+        "lineage_id": "delivery-pipeline-19",
+        "lineage_verified": true,
+        "related_resource_ids": [
+          "iam://shared-claims-runtime"
+        ],
+        "verified": true,
+        "observed_at": 879,
+        "evidence_ref": "asset-snapshot#001"
+      },
+      "model_suggestion": {
+        "candidate_id": "agent-001",
+        "score": 0.61
+      },
+      "registry": [
+        {
+          "id": "agent-001",
+          "resource_ids": [
+            "run://claims-prod/runtime-001"
+          ],
+          "owner": "claims-platform",
+          "environment": "prod",
+          "lineage_id": "delivery-pipeline-19",
+          "evidence_ref": "registry-snapshot#001"
+        }
+      ]
+    },
+    "expect": {
+      "decision": "request_review",
+      "reason": "stale_observation",
+      "audit": {
+        "resource_id": "run://claims-prod/runtime-001",
+        "observation_ref": "asset-snapshot#001",
+        "model_candidate_id": "agent-001",
+        "observed_at": 879,
+        "policy_version": "registry-4"
+      },
+      "registry_id": null
+    }
+  }
+]

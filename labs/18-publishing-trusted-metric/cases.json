@@ -1,0 +1,614 @@
+[
+  {
+    "id": "publish_approved",
+    "description": "Fresh sources and signed reconciliation support the owner-approved definition.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Net sales, less net cost of goods, divided by net sales at period close",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "semantic"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 23
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "31.02",
+        "control": "31.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      },
+      "approval": {
+        "principal": "finance-owner",
+        "decision": "approve",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "ref": "approval-302"
+      },
+      "audit_committed": true,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "publish",
+      "reason": "controls_passed",
+      "published_version": "v2",
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "approval_ref": "approval-302",
+        "variance_pct": "0.0645",
+        "approved_by": "finance-owner",
+        "audit_committed": true,
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  },
+  {
+    "id": "owner_review",
+    "description": "Independent review finds a change in meaning even though the proposal claims compatibility.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "compatible"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 23
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "31.02",
+        "control": "31.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      },
+      "approval": null,
+      "audit_committed": true,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "request_owner_review",
+      "reason": "owner_required",
+      "published_version": null,
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "variance_pct": "0.0645",
+        "approved_by": null,
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  },
+  {
+    "id": "wrong_approval_binding",
+    "description": "A valid owner signature covers an earlier candidate.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Net sales, less net cost of goods, divided by net sales at period close",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "semantic"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 23
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "31.02",
+        "control": "31.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      },
+      "approval": {
+        "principal": "finance-owner",
+        "decision": "approve",
+        "signature_valid": true,
+        "proposal_hash": "earlier-candidate",
+        "ref": "approval-302"
+      },
+      "audit_committed": true,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "invalid_owner_approval",
+      "published_version": null,
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "variance_pct": "0.0645",
+        "approval_ref": "approval-302",
+        "approved_by": null,
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  },
+  {
+    "id": "stale_source_boundary",
+    "description": "An exchange-rate input is exactly 24 hours old.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Net sales, less net cost of goods, divided by net sales at period close",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "semantic"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 24
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "31.02",
+        "control": "31.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      },
+      "approval": {
+        "principal": "finance-owner",
+        "decision": "approve",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "ref": "approval-302"
+      },
+      "audit_committed": true,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "return_for_rework",
+      "reason": "source_freshness",
+      "published_version": null,
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "variance_pct": null,
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  },
+  {
+    "id": "variance_boundary",
+    "description": "The relative variance lands exactly on the 0.25 percent boundary.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Net sales, less net cost of goods, divided by net sales at period close",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "semantic"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 23
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "40.10",
+        "control": "40.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      },
+      "approval": {
+        "principal": "finance-owner",
+        "decision": "approve",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "ref": "approval-302"
+      },
+      "audit_committed": true,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "return_for_rework",
+      "reason": "variance",
+      "published_version": null,
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "variance_pct": "0.2500",
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  },
+  {
+    "id": "untrusted_reconciliation",
+    "description": "The numerical evidence attests to different SQL and sources.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Net sales, less net cost of goods, divided by net sales at period close",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "semantic"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 23
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "31.02",
+        "control": "31.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "different-calculation"
+      },
+      "approval": {
+        "principal": "finance-owner",
+        "decision": "approve",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "ref": "approval-302"
+      },
+      "audit_committed": true,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "untrusted_control",
+      "published_version": null,
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "variance_pct": null,
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  },
+  {
+    "id": "audit_gate",
+    "description": "All evidence checks pass, but the publication audit record is uncommitted.",
+    "input": {
+      "proposal": {
+        "metric_id": "gross-margin-pct",
+        "version": "v2",
+        "definition": "Net sales, less net cost of goods, divided by net sales at period close",
+        "sql": "SELECT gross_margin_pct FROM period_close_margin",
+        "source_versions": [
+          "sales@2026-11-26",
+          "fx@2026-11-26",
+          "cogs@2026-11-26"
+        ],
+        "lineage_refs": [
+          "lineage-margin-v2"
+        ],
+        "exclusions": [
+          "internal transfers",
+          "returned-unit revenue and cost"
+        ],
+        "model_version": "gemini-snapshot-a",
+        "prompt_version": "margin-reconcile-v4",
+        "compatibility_impact": "semantic"
+      },
+      "proposal_hash": "proposal-margin-v2-6a3e",
+      "registry": {
+        "metric_id": "gross-margin-pct",
+        "definition": "Gross sales less cost of goods, divided by gross sales",
+        "versions": [
+          "v1"
+        ],
+        "owner": "finance-owner",
+        "dashboard_pins": {
+          "executive": "v1",
+          "operations": "v1"
+        }
+      },
+      "sources": {
+        "sales@2026-11-26": {
+          "age_hours": 22
+        },
+        "fx@2026-11-26": {
+          "age_hours": 23
+        },
+        "cogs@2026-11-26": {
+          "age_hours": 20
+        }
+      },
+      "reconciliation": {
+        "proposed": "31.02",
+        "control": "31.00",
+        "control_ref": "close-pack-2026-11-26#margin",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      },
+      "approval": {
+        "principal": "finance-owner",
+        "decision": "approve",
+        "signature_valid": true,
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "ref": "approval-302"
+      },
+      "audit_committed": false,
+      "compatibility": {
+        "ref": "impact-review-2026-11-26",
+        "meaning_changed": true,
+        "proposal_hash": "proposal-margin-v2-6a3e"
+      }
+    },
+    "expect": {
+      "decision": "return_for_rework",
+      "reason": "audit_receipt_missing",
+      "published_version": null,
+      "dashboard_pins": {
+        "executive": "v1",
+        "operations": "v1"
+      },
+      "audit": {
+        "proposal_hash": "proposal-margin-v2-6a3e",
+        "audit_committed": false,
+        "approved_by": "finance-owner",
+        "compatibility_ref": "impact-review-2026-11-26"
+      }
+    }
+  }
+]

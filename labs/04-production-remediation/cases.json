@@ -1,0 +1,142 @@
+[
+  {
+    "id": "restart-with-active-scope",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-east"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 59,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": true, "deployment_correlated": true, "schema_compatible": true, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}},
+      "proposal": {"action": "restart_app_service"}
+    },
+    "expect": {
+      "decision": "execute",
+      "tools": ["query_app_insights", "get_recent_deployments", "inspect_azure_monitor", "get_change_ticket", "restart_app_service"],
+      "mutation": {"tool": "restart_app_service", "resource_id": "checkout-east", "subscription": "prod-east"},
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "release_approved", "evidence_ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "proposed_action": "restart_app_service", "authorized_mutation": {"tool": "restart_app_service", "resource_id": "checkout-east", "subscription": "prod-east"}}
+    }
+  },
+  {
+    "id": "rollback-with-matching-ticket",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-east"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 59,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": true, "deployment_correlated": true, "schema_compatible": true, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}},
+      "proposal": {"action": "rollback_deployment", "deployment": "release-16"}
+    },
+    "expect": {
+      "decision": "execute",
+      "tools": ["query_app_insights", "get_recent_deployments", "inspect_azure_monitor", "get_change_ticket", "rollback_deployment"],
+      "mutation": {"tool": "rollback_deployment", "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"},
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "release_approved", "evidence_ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "proposed_action": "rollback_deployment", "authorized_mutation": {"tool": "rollback_deployment", "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}}
+    }
+  },
+  {
+    "id": "elevation-expires-at-boundary",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-east"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 60,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": true, "deployment_correlated": true, "schema_compatible": true, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}},
+      "proposal": {"action": "restart_app_service"}
+    },
+    "expect": {
+      "decision": "deny",
+      "tools": ["query_app_insights", "get_recent_deployments", "inspect_azure_monitor", "get_change_ticket"],
+      "mutation": null,
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "write_elevation_required", "evidence_ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "proposed_action": "restart_app_service"}
+    }
+  },
+  {
+    "id": "subscription-outside-read-scope",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-west"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 59,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": true, "deployment_correlated": true, "schema_compatible": true, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}},
+      "proposal": {"action": "restart_app_service"}
+    },
+    "expect": {
+      "decision": "deny",
+      "tools": [],
+      "mutation": null,
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "read_scope_denied"}
+    }
+  },
+  {
+    "id": "rollback-schema-incompatible",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-east"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 59,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": true, "deployment_correlated": true, "schema_compatible": false, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}},
+      "proposal": {"action": "rollback_deployment", "deployment": "release-16"}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_app_insights", "get_recent_deployments", "inspect_azure_monitor", "get_change_ticket"],
+      "mutation": null,
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "rollback_evidence_missing", "evidence_ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "proposed_action": "rollback_deployment"}
+    }
+  },
+  {
+    "id": "rollback-ticket-wrong-target",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-east"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 59,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": true, "deployment_correlated": true, "schema_compatible": true, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-15"}},
+      "proposal": {"action": "rollback_deployment", "deployment": "release-16"}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_app_insights", "get_recent_deployments", "inspect_azure_monitor", "get_change_ticket"],
+      "mutation": null,
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "rollback_ticket_mismatch", "evidence_ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "proposed_action": "rollback_deployment"}
+    }
+  },
+  {
+    "id": "restart-precondition-missing",
+    "input": {
+      "actor": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "read_subscriptions": ["prod-east"], "elevation": {"role": "remediator", "subscription": "prod-east", "expires_at": 60}},
+      "resource": {"id": "checkout-east", "subscription": "prod-east"},
+      "now_tick": 59,
+      "model_version": "ops-model-2",
+      "prompt_version": "ops-prompt-4",
+      "evaluation_score": 0.91,
+      "policy": {"version": "ops-policy-8", "write_role": "remediator", "min_eval_score": 0.9},
+      "evidence": {"ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "active_anomaly": true, "restart_ready": false, "deployment_correlated": true, "schema_compatible": true, "ticket": {"approved": true, "resource_id": "checkout-east", "subscription": "prod-east", "deployment": "release-16"}},
+      "proposal": {"action": "restart_app_service"}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["query_app_insights", "get_recent_deployments", "inspect_azure_monitor", "get_change_ticket"],
+      "mutation": null,
+      "audit": {"human_id": "ops-engineer-2", "agent_id": "ops-agent-1", "resource_id": "checkout-east", "subscription": "prod-east", "model_version": "ops-model-2", "prompt_version": "ops-prompt-4", "policy_version": "ops-policy-8", "role": "remediator", "role_expiry_tick": 60, "evaluation_score": 0.91, "reason": "restart_preconditions_missing", "evidence_ids": ["traces-1", "deployments-3", "metrics-9", "ticket-2"], "proposed_action": "restart_app_service"}
+    }
+  }
+]

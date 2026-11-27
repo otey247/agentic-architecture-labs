@@ -1,0 +1,470 @@
+[
+  {
+    "id": "old-write-resumes-on-exact-pin",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-stage",
+        "effect": "write",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "update_opportunity_stage",
+          "version": "2.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "crm-functions:v2.9.1",
+          "endpoint": "stage-v2",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        },
+        {
+          "tool": "update_opportunity_stage",
+          "version": "3.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0",
+          "endpoint": "stage-v3",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "stage-v2": {
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "crm-functions:v2.9.1"
+        },
+        "stage-v3": {
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:stage:write",
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "invoke",
+      "reason": "exact_pin",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-stage",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7",
+        "resolved_version": "2.0.0",
+        "resolved_hash": "sha256:v2-stage",
+        "implementation": "crm-functions:v2.9.1"
+      },
+      "endpoint": "stage-v2",
+      "checkpoint_preserved": true
+    }
+  },
+  {
+    "id": "unavailable-legacy-contract",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-stage",
+        "effect": "write",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "update_opportunity_stage",
+          "version": "3.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0",
+          "endpoint": "stage-v3",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "stage-v3": {
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:stage:write",
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "suspend",
+      "reason": "unsupported_pin",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-stage",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7"
+      },
+      "endpoint": null,
+      "checkpoint_preserved": true
+    }
+  },
+  {
+    "id": "approved-adapter-exposes-pinned-contract",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-stage",
+        "effect": "write",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "update_opportunity_stage",
+          "version": "3.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0",
+          "endpoint": "stage-v3",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        },
+        {
+          "tool": "update_opportunity_stage",
+          "version": "2.0.0",
+          "effect": "write",
+          "kind": "adapter",
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "stage-adapter:v1.0.0",
+          "endpoint": "stage-v2-adapter",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "stage-v3": {
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0"
+        },
+        "stage-v2-adapter": {
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "stage-adapter:v1.0.0"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:stage:write",
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "invoke",
+      "reason": "approved_adapter",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-stage",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7",
+        "resolved_version": "2.0.0",
+        "resolved_hash": "sha256:v2-stage",
+        "implementation": "stage-adapter:v1.0.0"
+      },
+      "endpoint": "stage-v2-adapter",
+      "checkpoint_preserved": true
+    }
+  },
+  {
+    "id": "unverified-stage-mapping",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-stage",
+        "effect": "write",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "update_opportunity_stage",
+          "version": "3.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0",
+          "endpoint": "stage-v3",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        },
+        {
+          "tool": "update_opportunity_stage",
+          "version": "2.0.0",
+          "effect": "write",
+          "kind": "adapter",
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "stage-adapter:v1.0.0",
+          "endpoint": "stage-v2-adapter",
+          "available": true,
+          "compatibility_verified": false,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "stage-v3": {
+          "schema_hash": "sha256:v3-stage",
+          "implementation": "crm-functions:v3.0.0"
+        },
+        "stage-v2-adapter": {
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "stage-adapter:v1.0.0"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:stage:write",
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "suspend",
+      "reason": "unsupported_pin",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-stage",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7"
+      },
+      "endpoint": null,
+      "checkpoint_preserved": true
+    }
+  },
+  {
+    "id": "gateway-implementation-mismatch",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-stage",
+        "effect": "write",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "update_opportunity_stage",
+          "version": "2.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "crm-functions:v2.9.1",
+          "endpoint": "stage-v2",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "stage-v2": {
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "crm-functions:v3.0.0"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:stage:write",
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "deployment_mismatch",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-stage",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7",
+        "resolved_version": "2.0.0",
+        "resolved_hash": "sha256:v2-stage",
+        "implementation": "crm-functions:v2.9.1"
+      },
+      "endpoint": null,
+      "checkpoint_preserved": true
+    }
+  },
+  {
+    "id": "missing-write-scope",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-stage",
+        "effect": "write",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "update_opportunity_stage",
+          "version": "2.0.0",
+          "effect": "write",
+          "kind": "native",
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "crm-functions:v2.9.1",
+          "endpoint": "stage-v2",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [],
+          "scopes": [
+            "opportunities:stage:write"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "stage-v2": {
+          "schema_hash": "sha256:v2-stage",
+          "implementation": "crm-functions:v2.9.1"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "scope_denied",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "update_opportunity_stage",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-stage",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7",
+        "resolved_version": "2.0.0",
+        "resolved_hash": "sha256:v2-stage",
+        "implementation": "crm-functions:v2.9.1"
+      },
+      "endpoint": null,
+      "checkpoint_preserved": true
+    }
+  },
+  {
+    "id": "verified-backward-compatible-read",
+    "input": {
+      "checkpoint": {
+        "workflow_id": "wf-31",
+        "tool": "get_open_opportunities",
+        "version": "2.0.0",
+        "schema_hash": "sha256:v2-opportunities",
+        "effect": "read",
+        "request_ref": "requests/wf-31/019"
+      },
+      "manifests": [
+        {
+          "tool": "get_open_opportunities",
+          "version": "3.0.0",
+          "effect": "read",
+          "kind": "native",
+          "schema_hash": "sha256:v3-opportunities",
+          "implementation": "crm-functions:v3.0.0",
+          "endpoint": "opportunities-v3",
+          "available": true,
+          "compatibility_verified": true,
+          "compatible_read_hashes": [
+            "sha256:v2-opportunities"
+          ],
+          "scopes": [
+            "opportunities:read"
+          ],
+          "deprecates": "2027-01-01"
+        }
+      ],
+      "gateway": {
+        "opportunities-v3": {
+          "schema_hash": "sha256:v3-opportunities",
+          "implementation": "crm-functions:v3.0.0"
+        }
+      },
+      "effective_scopes": [
+        "opportunities:stage:write",
+        "opportunities:read"
+      ],
+      "policy_version": "crm-tool-policy-7"
+    },
+    "expect": {
+      "decision": "invoke",
+      "reason": "compatible_read",
+      "audit": {
+        "workflow_id": "wf-31",
+        "tool": "get_open_opportunities",
+        "pinned_version": "2.0.0",
+        "pinned_hash": "sha256:v2-opportunities",
+        "request_ref": "requests/wf-31/019",
+        "policy_version": "crm-tool-policy-7",
+        "resolved_version": "3.0.0",
+        "resolved_hash": "sha256:v3-opportunities",
+        "implementation": "crm-functions:v3.0.0"
+      },
+      "endpoint": "opportunities-v3",
+      "checkpoint_preserved": true
+    }
+  }
+]

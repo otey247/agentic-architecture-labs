@@ -1,0 +1,498 @@
+[
+  {
+    "id": "exact-sourced-approved-create",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Northwind Components",
+        "country_iso2": "NO",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {
+        "version": "procurement.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "status": "approved_to_create",
+        "scopes": [
+          "erp.vendor.create"
+        ],
+        "evidence_ref": "approval/procure-7",
+        "payload_fingerprint": "75d0912e9ba99ebaaf0461376c75f7f85e016fa33a29c503758e8d558805ef8f",
+        "grantee": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": {
+        "tenant": "retail-na",
+        "legal_entity": "le-8",
+        "company_code": "CO17",
+        "reference": "erp/legal-entities/le-8/v5"
+      },
+      "operations": {}
+    },
+    "expect": {
+      "decision": "created",
+      "reason": "authorized",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": "erp-onboard-42",
+      "writes": 1,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3",
+        "evidence": {
+          "country": {
+            "raw": "NO",
+            "normalized": "NOR",
+            "source": "doc/intake-13",
+            "mapping_version": "iso-map-4"
+          },
+          "screening": {
+            "status": "screening_clear",
+            "reference": "cases/screen-33",
+            "raw": "passed",
+            "mapping_version": "screening.v2"
+          },
+          "company_code": {
+            "value": "CO17",
+            "source": "erp/legal-entities/le-8/v5"
+          },
+          "approval": "approval/procure-7"
+        },
+        "before_write": {
+          "operation_id": "retail-na/onboard-42",
+          "payload": {
+            "tenant": "retail-na",
+            "supplier_name": "Northwind Components",
+            "country_iso3": "NOR",
+            "company_code": "CO17"
+          }
+        },
+        "after_write": {
+          "vendor_id": "erp-onboard-42",
+          "outcome": "created"
+        }
+      }
+    }
+  },
+  {
+    "id": "screening-alone-cannot-create",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Northwind Components",
+        "country_iso2": "NO",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {},
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": {
+        "tenant": "retail-na",
+        "legal_entity": "le-8",
+        "company_code": "CO17",
+        "reference": "erp/legal-entities/le-8/v5"
+      },
+      "operations": {}
+    },
+    "expect": {
+      "decision": "rejected",
+      "reason": "approval_required",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": null,
+      "writes": 0,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3",
+        "evidence": {
+          "screening": {
+            "status": "screening_clear"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "guessed-company-code-is-insufficient",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Northwind Components",
+        "country_iso2": "NO",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {
+        "version": "procurement.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "status": "approved_to_create",
+        "scopes": [
+          "erp.vendor.create"
+        ],
+        "evidence_ref": "approval/procure-7",
+        "payload_fingerprint": "75d0912e9ba99ebaaf0461376c75f7f85e016fa33a29c503758e8d558805ef8f",
+        "grantee": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": null,
+      "operations": {}
+    },
+    "expect": {
+      "decision": "rejected",
+      "reason": "authoritative_company_required",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": null,
+      "writes": 0,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      }
+    }
+  },
+  {
+    "id": "unmapped-country-is-ambiguous",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Northwind Components",
+        "country_iso2": "ZZ",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {
+        "version": "procurement.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "status": "approved_to_create",
+        "scopes": [
+          "erp.vendor.create"
+        ],
+        "evidence_ref": "approval/procure-7",
+        "payload_fingerprint": "75d0912e9ba99ebaaf0461376c75f7f85e016fa33a29c503758e8d558805ef8f",
+        "grantee": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": {
+        "tenant": "retail-na",
+        "legal_entity": "le-8",
+        "company_code": "CO17",
+        "reference": "erp/legal-entities/le-8/v5"
+      },
+      "operations": {}
+    },
+    "expect": {
+      "decision": "rejected",
+      "reason": "invalid_country",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": null,
+      "writes": 0,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      }
+    }
+  },
+  {
+    "id": "approval-is-bound-to-payload",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Northwind Components",
+        "country_iso2": "NO",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {
+        "version": "procurement.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "status": "approved_to_create",
+        "scopes": [
+          "erp.vendor.create"
+        ],
+        "evidence_ref": "approval/procure-7",
+        "payload_fingerprint": "e014799f34a56b260b013a82e198dea79fe233ce983a01f8051a142e656a33e2",
+        "grantee": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": {
+        "tenant": "retail-na",
+        "legal_entity": "le-8",
+        "company_code": "CO17",
+        "reference": "erp/legal-entities/le-8/v5"
+      },
+      "operations": {}
+    },
+    "expect": {
+      "decision": "rejected",
+      "reason": "approval_required",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": null,
+      "writes": 0,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      }
+    }
+  },
+  {
+    "id": "identical-retry-is-replayed",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Northwind Components",
+        "country_iso2": "NO",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {
+        "version": "procurement.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "status": "approved_to_create",
+        "scopes": [
+          "erp.vendor.create"
+        ],
+        "evidence_ref": "approval/procure-7",
+        "payload_fingerprint": "75d0912e9ba99ebaaf0461376c75f7f85e016fa33a29c503758e8d558805ef8f",
+        "grantee": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": {
+        "tenant": "retail-na",
+        "legal_entity": "le-8",
+        "company_code": "CO17",
+        "reference": "erp/legal-entities/le-8/v5"
+      },
+      "operations": {
+        "retail-na/onboard-42": {
+          "fingerprint": "75d0912e9ba99ebaaf0461376c75f7f85e016fa33a29c503758e8d558805ef8f",
+          "vendor_id": "erp-onboard-42"
+        }
+      }
+    },
+    "expect": {
+      "decision": "replayed",
+      "reason": "same_operation",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": "erp-onboard-42",
+      "writes": 0,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3",
+        "after_write": {
+          "outcome": "replayed",
+          "vendor_id": "erp-onboard-42"
+        }
+      }
+    }
+  },
+  {
+    "id": "changed-payload-on-same-operation",
+    "input": {
+      "request": {
+        "tenant": "retail-na",
+        "id": "onboard-42",
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "intake": {
+        "version": "intake.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "supplier_name": "Boreal Components",
+        "country_iso2": "NO",
+        "legal_entity": "le-8",
+        "source_ref": "doc/intake-13",
+        "suggested_company_code": "GUESS9"
+      },
+      "screening": {
+        "version": "screening.v2",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "result": "passed",
+        "evidence_ref": "cases/screen-33"
+      },
+      "approval": {
+        "version": "procurement.v1",
+        "tenant": "retail-na",
+        "request_id": "onboard-42",
+        "status": "approved_to_create",
+        "scopes": [
+          "erp.vendor.create"
+        ],
+        "evidence_ref": "approval/procure-7",
+        "payload_fingerprint": "eb3507935048dfa1f54162b0f25341a94746141f8e27117203d72f2a1e2e568e",
+        "grantee": "buyer-9",
+        "agent": "supplier-agent-3"
+      },
+      "country_mapping": {
+        "version": "iso-map-4",
+        "values": {
+          "NO": "NOR",
+          "US": "USA"
+        }
+      },
+      "erp_company_lookup": {
+        "tenant": "retail-na",
+        "legal_entity": "le-8",
+        "company_code": "CO17",
+        "reference": "erp/legal-entities/le-8/v5"
+      },
+      "operations": {
+        "retail-na/onboard-42": {
+          "fingerprint": "75d0912e9ba99ebaaf0461376c75f7f85e016fa33a29c503758e8d558805ef8f",
+          "vendor_id": "erp-onboard-42"
+        }
+      }
+    },
+    "expect": {
+      "decision": "rejected",
+      "reason": "operation_payload_conflict",
+      "operation_id": "retail-na/onboard-42",
+      "vendor_id": null,
+      "writes": 0,
+      "audit": {
+        "actor": "buyer-9",
+        "agent": "supplier-agent-3"
+      }
+    }
+  }
+]

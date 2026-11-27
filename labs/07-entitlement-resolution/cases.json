@@ -1,0 +1,785 @@
+[
+  {
+    "id": "resolve-two-week-access",
+    "description": "The catalog assigns an eligible role for seven days despite advisory peer access.",
+    "input": {
+      "now_day": 120,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 134
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "function": "production_support",
+        "requested_days": 14,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [
+        "Orion Logs Reader"
+      ],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": "audit-183",
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "allow",
+      "reason": "policy_satisfied",
+      "assignment": {
+        "tool": "create_pim_eligible_assignment",
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "role": "Orion Support Operator",
+        "assignment_type": "eligible",
+        "duration_days": 7
+      },
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": "audit-183",
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "allow",
+        "assignment": {
+          "tool": "create_pim_eligible_assignment",
+          "subject_id": "priya-18",
+          "scope": "orion-prod/resource-group/support",
+          "role": "Orion Support Operator",
+          "assignment_type": "eligible",
+          "duration_days": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "temporary-log-access",
+    "description": "A catalog-approved direct role expires by the ticket deadline.",
+    "input": {
+      "now_day": 120,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 123
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "function": "read_logs",
+        "requested_days": 7,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": "audit-183",
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "allow",
+      "reason": "policy_satisfied",
+      "assignment": {
+        "tool": "create_rbac_assignment",
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "role": "Orion Logs Reader",
+        "assignment_type": "direct",
+        "duration_days": 3
+      },
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": "audit-183",
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "allow",
+        "assignment": {
+          "tool": "create_rbac_assignment",
+          "subject_id": "priya-18",
+          "scope": "orion-prod/resource-group/support",
+          "role": "Orion Logs Reader",
+          "assignment_type": "direct",
+          "duration_days": 3
+        }
+      }
+    }
+  },
+  {
+    "id": "request-wider-scope",
+    "description": "The proposal targets a parent scope outside the approved ticket.",
+    "input": {
+      "now_day": 120,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 134
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod",
+        "function": "production_support",
+        "requested_days": 14,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [
+        "Orion Logs Reader"
+      ],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": "audit-183",
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "invalid_request",
+      "assignment": null,
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": "audit-183",
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "deny",
+        "assignment": null
+      }
+    }
+  },
+  {
+    "id": "catalog-entry-outside-ticket",
+    "description": "A real catalog entry is outside the approved ticket functions.",
+    "input": {
+      "now_day": 120,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 134
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "function": "release_approval",
+        "requested_days": 14,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [
+        "Orion Logs Reader"
+      ],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": "audit-183",
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "function_not_allowed",
+      "assignment": null,
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": "audit-183",
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "deny",
+        "assignment": null
+      }
+    }
+  },
+  {
+    "id": "conflicting-existing-role",
+    "description": "The existing release approver role conflicts with production support.",
+    "input": {
+      "now_day": 120,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 134
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "function": "production_support",
+        "requested_days": 14,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [
+        "Orion Logs Reader",
+        "Orion Change Approver"
+      ],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": "audit-183",
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "separation_of_duties",
+      "assignment": null,
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": "audit-183",
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "deny",
+        "assignment": null
+      }
+    }
+  },
+  {
+    "id": "expired-assigner-grant",
+    "description": "The delivery lead no longer has a current role assignment for the write.",
+    "input": {
+      "now_day": 122,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 134
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "function": "production_support",
+        "requested_days": 14,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [
+        "Orion Logs Reader"
+      ],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": "audit-183",
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "grant_missing_or_expired",
+      "assignment": null,
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": "audit-183",
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "deny",
+        "assignment": null
+      }
+    }
+  },
+  {
+    "id": "missing-audit-receipt",
+    "description": "The assignment waits for a durable record of the authorization.",
+    "input": {
+      "now_day": 120,
+      "requester_id": "delivery-lead-42",
+      "agent_id": "entitlement-agent",
+      "ticket": {
+        "id": "INC-903",
+        "approved": true,
+        "scope": "orion-prod/resource-group/support",
+        "subject_id": "priya-18",
+        "functions": [
+          "production_support",
+          "read_logs"
+        ],
+        "expires_at_day": 134
+      },
+      "proposal": {
+        "subject_id": "priya-18",
+        "scope": "orion-prod/resource-group/support",
+        "function": "production_support",
+        "requested_days": 14,
+        "suggested_role": "Owner",
+        "suggested_assignment_type": "direct"
+      },
+      "catalog": {
+        "version": "orion-policy-31",
+        "entries": {
+          "production_support": {
+            "role": "Orion Support Operator",
+            "assignment_type": "eligible",
+            "max_days": 7,
+            "conflicts": [
+              "Orion Change Approver"
+            ]
+          },
+          "read_logs": {
+            "role": "Orion Logs Reader",
+            "assignment_type": "direct",
+            "max_days": 14,
+            "conflicts": []
+          },
+          "release_approval": {
+            "role": "Orion Change Approver",
+            "assignment_type": "eligible",
+            "max_days": 2,
+            "conflicts": [
+              "Orion Support Operator"
+            ]
+          }
+        }
+      },
+      "grant": {
+        "id": "pim-assign-4",
+        "grantee_id": "delivery-lead-42",
+        "scope": "orion-prod/resource-group/support",
+        "assignment_types": [
+          "eligible",
+          "direct"
+        ],
+        "starts_at_day": 118,
+        "expires_at_day": 122
+      },
+      "subject_roles": [
+        "Orion Logs Reader"
+      ],
+      "peer_roles": [
+        "Owner",
+        "Orion Support Operator"
+      ],
+      "evaluation": {
+        "id": "proposal-check-1",
+        "passed": true
+      },
+      "evidence_ids": [
+        "directory-18",
+        "ticket-snapshot-4",
+        "peer-snapshot-2"
+      ],
+      "prewrite_audit_id": null,
+      "model_version": "access-fixture-2",
+      "prompt_version": "access-prompt-3"
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "audit_unavailable",
+      "assignment": null,
+      "audit": {
+        "ticket_id": "INC-903",
+        "grant_id": "pim-assign-4",
+        "catalog_version": "orion-policy-31",
+        "evaluation_id": "proposal-check-1",
+        "requester_id": "delivery-lead-42",
+        "agent_id": "entitlement-agent",
+        "evidence_ids": [
+          "directory-18",
+          "peer-snapshot-2",
+          "ticket-snapshot-4"
+        ],
+        "prewrite_audit_id": null,
+        "model_version": "access-fixture-2",
+        "prompt_version": "access-prompt-3",
+        "decision": "deny",
+        "assignment": null
+      }
+    }
+  }
+]

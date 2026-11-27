@@ -1,0 +1,597 @@
+[
+  {
+    "id": "stale-dependent-rename",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "schema-agent",
+        "principal": "employee-21",
+        "base_version": 41,
+        "resources": [
+          "schema.customer_id"
+        ],
+        "dependencies": [
+          "pipeline.customer_import"
+        ],
+        "operations": [
+          {
+            "kind": "breaking_schema",
+            "from": "customer_id",
+            "to": "customer_key"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 42,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {}
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": null
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "stale_overlap",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 41,
+        "observed_version": 42,
+        "principal": "employee-21",
+        "agent": "schema-agent",
+        "policy_version": "data-commit-2",
+        "authorized": true,
+        "overlaps": [
+          "pipeline.customer_import",
+          "schema.customer_id"
+        ]
+      },
+      "result_version": 42,
+      "applied_operations": []
+    }
+  },
+  {
+    "id": "rebase-independent-quality-rule",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "quality-agent",
+        "principal": "employee-21",
+        "base_version": 41,
+        "resources": [
+          "quality.checks"
+        ],
+        "dependencies": [
+          "quality.results"
+        ],
+        "operations": [
+          {
+            "kind": "add_check",
+            "field": "load_timestamp"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 42,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {}
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": null
+    },
+    "expect": {
+      "decision": "rebase_commit",
+      "reason": "permitted",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 41,
+        "observed_version": 42,
+        "principal": "employee-21",
+        "agent": "quality-agent",
+        "policy_version": "data-commit-2",
+        "overlaps": [],
+        "events": [
+          "proposal_received",
+          "commit_intent_recorded",
+          "canonical_state_committed"
+        ]
+      },
+      "result_version": 43,
+      "applied_operations": [
+        {
+          "kind": "add_check",
+          "field": "load_timestamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "compatible-current-proposal",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "quality-agent",
+        "principal": "employee-21",
+        "base_version": 42,
+        "resources": [
+          "quality.checks"
+        ],
+        "dependencies": [
+          "quality.results"
+        ],
+        "operations": [
+          {
+            "kind": "add_check",
+            "field": "load_timestamp"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 42,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {}
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": null
+    },
+    "expect": {
+      "decision": "commit",
+      "reason": "permitted",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 42,
+        "observed_version": 42,
+        "principal": "employee-21",
+        "agent": "quality-agent",
+        "policy_version": "data-commit-2",
+        "overlaps": [],
+        "events": [
+          "proposal_received",
+          "commit_intent_recorded",
+          "canonical_state_committed"
+        ]
+      },
+      "result_version": 43,
+      "applied_operations": [
+        {
+          "kind": "add_check",
+          "field": "load_timestamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "approval-bound-to-old-target-version",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "schema-agent",
+        "principal": "employee-21",
+        "base_version": 42,
+        "resources": [
+          "schema.customer_id"
+        ],
+        "dependencies": [
+          "pipeline.customer_import"
+        ],
+        "operations": [
+          {
+            "kind": "breaking_schema",
+            "from": "customer_id",
+            "to": "customer_key"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 42,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {}
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": {
+        "id": "app-8",
+        "proposal": {
+          "id": "mut-1",
+          "agent": "schema-agent",
+          "principal": "employee-21",
+          "base_version": 42,
+          "resources": [
+            "schema.customer_id"
+          ],
+          "dependencies": [
+            "pipeline.customer_import"
+          ],
+          "operations": [
+            {
+              "kind": "breaking_schema",
+              "from": "customer_id",
+              "to": "customer_key"
+            }
+          ],
+          "declared_risk": "low"
+        },
+        "version": 41
+      }
+    },
+    "expect": {
+      "decision": "request_approval",
+      "reason": "approval_missing_or_stale",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 42,
+        "observed_version": 42,
+        "principal": "employee-21",
+        "agent": "schema-agent",
+        "policy_version": "data-commit-2",
+        "overlaps": []
+      },
+      "result_version": 42,
+      "applied_operations": []
+    }
+  },
+  {
+    "id": "approved-breaking-change",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "schema-agent",
+        "principal": "employee-21",
+        "base_version": 42,
+        "resources": [
+          "schema.customer_id"
+        ],
+        "dependencies": [
+          "pipeline.customer_import"
+        ],
+        "operations": [
+          {
+            "kind": "breaking_schema",
+            "from": "customer_id",
+            "to": "customer_key"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 42,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {}
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": {
+        "id": "app-8",
+        "proposal": {
+          "id": "mut-1",
+          "agent": "schema-agent",
+          "principal": "employee-21",
+          "base_version": 42,
+          "resources": [
+            "schema.customer_id"
+          ],
+          "dependencies": [
+            "pipeline.customer_import"
+          ],
+          "operations": [
+            {
+              "kind": "breaking_schema",
+              "from": "customer_id",
+              "to": "customer_key"
+            }
+          ],
+          "declared_risk": "low"
+        },
+        "version": 42
+      }
+    },
+    "expect": {
+      "decision": "commit",
+      "reason": "permitted",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 42,
+        "observed_version": 42,
+        "principal": "employee-21",
+        "agent": "schema-agent",
+        "policy_version": "data-commit-2",
+        "approval_id": "app-8",
+        "events": [
+          "proposal_received",
+          "commit_intent_recorded",
+          "canonical_state_committed"
+        ]
+      },
+      "result_version": 43,
+      "applied_operations": [
+        {
+          "kind": "breaking_schema",
+          "from": "customer_id",
+          "to": "customer_key"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lost-response-retry",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "schema-agent",
+        "principal": "employee-21",
+        "base_version": 42,
+        "resources": [
+          "schema.customer_id"
+        ],
+        "dependencies": [
+          "pipeline.customer_import"
+        ],
+        "operations": [
+          {
+            "kind": "breaking_schema",
+            "from": "customer_id",
+            "to": "customer_key"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 44,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {
+          "mut-1": {
+            "proposal": {
+              "id": "mut-1",
+              "agent": "schema-agent",
+              "principal": "employee-21",
+              "base_version": 42,
+              "resources": [
+                "schema.customer_id"
+              ],
+              "dependencies": [
+                "pipeline.customer_import"
+              ],
+              "operations": [
+                {
+                  "kind": "breaking_schema",
+                  "from": "customer_id",
+                  "to": "customer_key"
+                }
+              ],
+              "declared_risk": "low"
+            },
+            "result_version": 43
+          }
+        }
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": {
+        "id": "app-8",
+        "proposal": {
+          "id": "mut-1",
+          "agent": "schema-agent",
+          "principal": "employee-21",
+          "base_version": 42,
+          "resources": [
+            "schema.customer_id"
+          ],
+          "dependencies": [
+            "pipeline.customer_import"
+          ],
+          "operations": [
+            {
+              "kind": "breaking_schema",
+              "from": "customer_id",
+              "to": "customer_key"
+            }
+          ],
+          "declared_risk": "low"
+        },
+        "version": 42
+      }
+    },
+    "expect": {
+      "decision": "replay",
+      "reason": "prior_commit",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 42,
+        "observed_version": 44,
+        "principal": "employee-21",
+        "agent": "schema-agent",
+        "policy_version": "data-commit-2",
+        "events": [
+          "proposal_received",
+          "receipt_replayed"
+        ]
+      },
+      "result_version": 43,
+      "applied_operations": []
+    }
+  },
+  {
+    "id": "mutation-id-reuse-with-different-payload",
+    "input": {
+      "proposal": {
+        "id": "mut-1",
+        "agent": "schema-agent",
+        "principal": "employee-21",
+        "base_version": 42,
+        "resources": [
+          "schema.customer_id"
+        ],
+        "dependencies": [
+          "pipeline.customer_import"
+        ],
+        "operations": [
+          {
+            "kind": "breaking_schema",
+            "from": "customer_id",
+            "to": "alternate_key"
+          }
+        ],
+        "declared_risk": "low"
+      },
+      "state": {
+        "version": 44,
+        "history_floor": 39,
+        "history": [
+          {
+            "version": 42,
+            "resources": [
+              "pipeline.customer_import",
+              "schema.customer_id"
+            ]
+          }
+        ],
+        "receipts": {
+          "mut-1": {
+            "proposal": {
+              "id": "mut-1",
+              "agent": "schema-agent",
+              "principal": "employee-21",
+              "base_version": 42,
+              "resources": [
+                "schema.customer_id"
+              ],
+              "dependencies": [
+                "pipeline.customer_import"
+              ],
+              "operations": [
+                {
+                  "kind": "breaking_schema",
+                  "from": "customer_id",
+                  "to": "customer_key"
+                }
+              ],
+              "declared_risk": "low"
+            },
+            "result_version": 43
+          }
+        }
+      },
+      "authorized_resources": [
+        "schema.customer_id",
+        "quality.checks"
+      ],
+      "policy_version": "data-commit-2",
+      "approval": {
+        "id": "app-8",
+        "proposal": {
+          "id": "mut-1",
+          "agent": "schema-agent",
+          "principal": "employee-21",
+          "base_version": 42,
+          "resources": [
+            "schema.customer_id"
+          ],
+          "dependencies": [
+            "pipeline.customer_import"
+          ],
+          "operations": [
+            {
+              "kind": "breaking_schema",
+              "from": "customer_id",
+              "to": "alternate_key"
+            }
+          ],
+          "declared_risk": "low"
+        },
+        "version": 42
+      }
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "mutation_id_conflict",
+      "audit": {
+        "mutation_id": "mut-1",
+        "base_version": 42,
+        "observed_version": 44,
+        "principal": "employee-21",
+        "agent": "schema-agent",
+        "policy_version": "data-commit-2"
+      },
+      "result_version": 44,
+      "applied_operations": []
+    }
+  }
+]

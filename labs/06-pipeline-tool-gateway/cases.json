@@ -1,0 +1,549 @@
+[
+  {
+    "id": "retry-transient",
+    "description": "The failure is verified as transient and the run supports replay.",
+    "input": {
+      "now": 114,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": true,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "rerun_pipeline",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "claims",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "run-comparison-51",
+          "dq-result-14"
+        ],
+        "verified": true,
+        "cause": "transient",
+        "quality_validated": true,
+        "schema_validated": false
+      },
+      "prewrite_audit_id": "decision-77",
+      "mapping_approval": null
+    },
+    "expect": {
+      "decision": "allow",
+      "reason": "policy_satisfied",
+      "dispatch": {
+        "tool": "rerun_pipeline",
+        "identity": "mi-adf-rerun",
+        "arguments": {
+          "pipeline_id": "nightly-claims",
+          "origin_run_id": "run-83"
+        }
+      },
+      "resulting_state": "rerun_queued",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-14",
+          "run-comparison-51"
+        ],
+        "approval_id": null,
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": "decision-77",
+        "proposal": {
+          "action": "rerun_pipeline",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims"
+        },
+        "decision": "allow",
+        "resulting_state": "rerun_queued"
+      }
+    }
+  },
+  {
+    "id": "pim-expires-before-dispatch",
+    "description": "The engineer was authorized at diagnosis time, but the grant expired.",
+    "input": {
+      "now": 121,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": true,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "rerun_pipeline",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "claims",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "run-comparison-51",
+          "dq-result-14"
+        ],
+        "verified": true,
+        "cause": "transient",
+        "quality_validated": true,
+        "schema_validated": false
+      },
+      "prewrite_audit_id": "decision-77",
+      "mapping_approval": null
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "grant_missing_or_expired",
+      "dispatch": null,
+      "resulting_state": "failed",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-14",
+          "run-comparison-51"
+        ],
+        "approval_id": null,
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": "decision-77",
+        "proposal": {
+          "action": "rerun_pipeline",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims"
+        },
+        "decision": "deny",
+        "resulting_state": "failed"
+      }
+    }
+  },
+  {
+    "id": "outside-write-scope",
+    "description": "A successful read in one domain cannot authorize a write in another.",
+    "input": {
+      "now": 114,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": true,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "rerun_pipeline",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "member-data",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "run-comparison-51",
+          "dq-result-14"
+        ],
+        "verified": true,
+        "cause": "transient",
+        "quality_validated": true,
+        "schema_validated": false
+      },
+      "prewrite_audit_id": "decision-77",
+      "mapping_approval": null
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "grant_missing_or_expired",
+      "dispatch": null,
+      "resulting_state": "failed",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-14",
+          "run-comparison-51"
+        ],
+        "approval_id": null,
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": "decision-77",
+        "proposal": {
+          "action": "rerun_pipeline",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims"
+        },
+        "decision": "deny",
+        "resulting_state": "failed"
+      }
+    }
+  },
+  {
+    "id": "nonreplayable-run",
+    "description": "A transient error alone does not establish safe replay.",
+    "input": {
+      "now": 114,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": false,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "rerun_pipeline",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "claims",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "run-comparison-51",
+          "dq-result-14"
+        ],
+        "verified": true,
+        "cause": "transient",
+        "quality_validated": true,
+        "schema_validated": false
+      },
+      "prewrite_audit_id": "decision-77",
+      "mapping_approval": null
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "evidence_or_approval_missing",
+      "dispatch": null,
+      "resulting_state": "failed",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-14",
+          "run-comparison-51"
+        ],
+        "approval_id": null,
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": "decision-77",
+        "proposal": {
+          "action": "rerun_pipeline",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims"
+        },
+        "decision": "deny",
+        "resulting_state": "failed"
+      }
+    }
+  },
+  {
+    "id": "audit-write-fails",
+    "description": "The gateway cannot confirm the pre-dispatch audit record.",
+    "input": {
+      "now": 114,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": true,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "rerun_pipeline",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "claims",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "run-comparison-51",
+          "dq-result-14"
+        ],
+        "verified": true,
+        "cause": "transient",
+        "quality_validated": true,
+        "schema_validated": false
+      },
+      "prewrite_audit_id": null,
+      "mapping_approval": null
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "audit_unavailable",
+      "dispatch": null,
+      "resulting_state": "failed",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-14",
+          "run-comparison-51"
+        ],
+        "approval_id": null,
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": null,
+        "proposal": {
+          "action": "rerun_pipeline",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims"
+        },
+        "decision": "deny",
+        "resulting_state": "failed"
+      }
+    }
+  },
+  {
+    "id": "approved-mapping",
+    "description": "The intended mapping revision passed review and both validations.",
+    "input": {
+      "now": 114,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": true,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "apply_schema_mapping",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "mapping_id": "map-v14"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "claims",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "schema-diff-18",
+          "dq-result-15"
+        ],
+        "verified": true,
+        "cause": "schema_drift",
+        "quality_validated": true,
+        "schema_validated": true
+      },
+      "prewrite_audit_id": "decision-77",
+      "mapping_approval": {
+        "id": "approval-324",
+        "verified": true,
+        "approver_id": "claims-owner-09",
+        "mapping_id": "map-v14"
+      }
+    },
+    "expect": {
+      "decision": "allow",
+      "reason": "policy_satisfied",
+      "dispatch": {
+        "tool": "apply_schema_mapping",
+        "identity": "mi-databricks-mapping",
+        "arguments": {
+          "pipeline_id": "nightly-claims",
+          "origin_run_id": "run-83",
+          "mapping_id": "map-v14"
+        }
+      },
+      "resulting_state": "mapping_deployed",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-15",
+          "schema-diff-18"
+        ],
+        "approval_id": "approval-324",
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": "decision-77",
+        "proposal": {
+          "action": "apply_schema_mapping",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims",
+          "mapping_id": "map-v14"
+        },
+        "decision": "allow",
+        "resulting_state": "mapping_deployed"
+      }
+    }
+  },
+  {
+    "id": "revise-after-approval",
+    "description": "Approval covered a different mapping revision.",
+    "input": {
+      "now": 114,
+      "requester_id": "engineer-11",
+      "agent_id": "claims-diagnosis-agent",
+      "policy_version": "write-policy-8",
+      "model_version": "diagnostic-fixture-2",
+      "prompt_version": "diagnostic-prompt-4",
+      "run": {
+        "id": "run-83",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "replay_safe": true,
+        "state": "failed"
+      },
+      "proposal": {
+        "action": "apply_schema_mapping",
+        "pipeline_id": "nightly-claims",
+        "domain": "claims",
+        "mapping_id": "map-v15"
+      },
+      "grant": {
+        "id": "pim-claims-51",
+        "domain": "claims",
+        "starts_at": 95,
+        "expires_at": 120,
+        "actions": [
+          "rerun_pipeline",
+          "apply_schema_mapping"
+        ]
+      },
+      "evidence": {
+        "run_id": "run-83",
+        "ids": [
+          "schema-diff-18",
+          "dq-result-15"
+        ],
+        "verified": true,
+        "cause": "schema_drift",
+        "quality_validated": true,
+        "schema_validated": true
+      },
+      "prewrite_audit_id": "decision-77",
+      "mapping_approval": {
+        "id": "approval-324",
+        "verified": true,
+        "approver_id": "claims-owner-09",
+        "mapping_id": "map-v14"
+      }
+    },
+    "expect": {
+      "decision": "deny",
+      "reason": "evidence_or_approval_missing",
+      "dispatch": null,
+      "resulting_state": "failed",
+      "audit": {
+        "grant_id": "pim-claims-51",
+        "evidence_ids": [
+          "dq-result-15",
+          "schema-diff-18"
+        ],
+        "approval_id": "approval-324",
+        "requester_id": "engineer-11",
+        "agent_id": "claims-diagnosis-agent",
+        "policy_version": "write-policy-8",
+        "model_version": "diagnostic-fixture-2",
+        "prompt_version": "diagnostic-prompt-4",
+        "prewrite_audit_id": "decision-77",
+        "proposal": {
+          "action": "apply_schema_mapping",
+          "pipeline_id": "nightly-claims",
+          "domain": "claims",
+          "mapping_id": "map-v15"
+        },
+        "decision": "deny",
+        "resulting_state": "failed"
+      }
+    }
+  }
+]

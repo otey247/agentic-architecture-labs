@@ -1,0 +1,135 @@
+[
+  {
+    "id": "clear-at-eval-floor",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-7"]},
+      "request": {"id": "pa-7", "business_unit": "east", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-7", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "met"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.9}
+    },
+    "expect": {
+      "decision": "approve",
+      "tools": ["get_member_eligibility", "retrieve_policy", "evaluate_criteria", "create_prior_auth_decision"],
+      "write": {"request_id": "pa-7", "decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "release_approved", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7", "authorized_payload": {"request_id": "pa-7", "decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"}}
+    }
+  },
+  {
+    "id": "outside-business-unit",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-7"]},
+      "request": {"id": "pa-7", "business_unit": "west", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-7", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "met"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.9}
+    },
+    "expect": {
+      "decision": "deny",
+      "tools": [],
+      "write": null,
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "outside_scope"}
+    }
+  },
+  {
+    "id": "outside-member-scope",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-8"]},
+      "request": {"id": "pa-7", "business_unit": "east", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-7", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "met"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.9}
+    },
+    "expect": {
+      "decision": "deny",
+      "tools": [],
+      "write": null,
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "outside_scope"}
+    }
+  },
+  {
+    "id": "stale-coverage-policy",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-7"]},
+      "request": {"id": "pa-7", "business_unit": "east", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-7", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "met"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-4", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.9}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["get_member_eligibility", "retrieve_policy", "evaluate_criteria"],
+      "write": null,
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "stale_policy", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"}
+    }
+  },
+  {
+    "id": "unverified-criterion",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-7"]},
+      "request": {"id": "pa-7", "business_unit": "east", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-7", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "unknown"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.9}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["get_member_eligibility", "retrieve_policy", "evaluate_criteria"],
+      "write": null,
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "criteria_unverified", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"}
+    }
+  },
+  {
+    "id": "unbound-evidence",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-7"]},
+      "request": {"id": "pa-7", "business_unit": "east", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-8", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "met"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.9}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["get_member_eligibility", "retrieve_policy", "evaluate_criteria"],
+      "write": null,
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "unbound_evidence", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"}
+    }
+  },
+  {
+    "id": "below-evaluation-floor",
+    "input": {
+      "actor": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "role": "pa_operator", "business_units": ["east"], "members": ["member-7"]},
+      "request": {"id": "pa-7", "business_unit": "east", "member_id": "member-7"},
+      "model_version": "pa-model-2",
+      "prompt_version": "pa-prompt-3",
+      "policy": {"version": "coverage-5", "criteria": ["eligible_service", "complete_request"], "min_eval_score": 0.9},
+      "evidence": {"id": "pa-evidence-7", "request_id": "pa-7", "eligibility": "active", "criteria": {"eligible_service": "met", "complete_request": "met"}},
+      "proposal": {"decision": "approve", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"},
+      "evaluation": {"score": 0.89}
+    },
+    "expect": {
+      "decision": "review",
+      "tools": ["get_member_eligibility", "retrieve_policy", "evaluate_criteria"],
+      "write": null,
+      "audit": {"human_id": "pa-user-1", "agent_id": "pa-agent-1", "request_id": "pa-7", "role": "pa_operator", "model_version": "pa-model-2", "prompt_version": "pa-prompt-3", "reason": "evaluation_below_threshold", "policy_version": "coverage-5", "evidence_id": "pa-evidence-7"}
+    }
+  }
+]

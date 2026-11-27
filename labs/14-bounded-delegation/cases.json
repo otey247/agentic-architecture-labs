@@ -1,0 +1,604 @@
+[
+  {
+    "id": "exact-inherited-budget",
+    "input": {
+      "now_ms": 70000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "telemetry",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Compare database latency",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 50
+        },
+        "completed": {},
+        "in_flight": {},
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "admit",
+      "reason": "reserved",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        }
+      },
+      "reservation": {
+        "model_calls": 3,
+        "tool_calls": 8,
+        "cost_cents": 12
+      }
+    }
+  },
+  {
+    "id": "rephrased-ancestor-objective",
+    "input": {
+      "now_ms": 70000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "telemetry",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Find whether database queries slowed during the incident",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42",
+          "db-latency/metrics/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 50
+        },
+        "completed": {},
+        "in_flight": {},
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "delegation_loop",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        }
+      }
+    }
+  },
+  {
+    "id": "reuse-after-spend-budget",
+    "input": {
+      "now_ms": 70000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "telemetry",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Compare database latency",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 0,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 50
+        },
+        "completed": {
+          "db-latency/metrics/incident-42": "cached-evidence-42"
+        },
+        "in_flight": {},
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "reuse",
+      "reason": "cached_result",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        }
+      },
+      "result_ref": "cached-evidence-42"
+    }
+  },
+  {
+    "id": "merge-independent-branch",
+    "input": {
+      "now_ms": 70000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "telemetry",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Compare database latency",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 50
+        },
+        "completed": {},
+        "in_flight": {
+          "db-latency/metrics/incident-42": "t-5"
+        },
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "merge",
+      "reason": "work_in_flight",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        }
+      },
+      "task_id": "t-5"
+    }
+  },
+  {
+    "id": "child-cannot-extend-parent-deadline",
+    "input": {
+      "now_ms": 78000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "telemetry",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Compare database latency",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 50
+        },
+        "completed": {},
+        "in_flight": {},
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "partial",
+      "reason": "deadline_exhausted",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        }
+      },
+      "partial": {
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ],
+        "confidence": "limited"
+      }
+    }
+  },
+  {
+    "id": "shared-budget-short-by-one-cent",
+    "input": {
+      "now_ms": 70000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "telemetry",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Compare database latency",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 11
+        },
+        "completed": {},
+        "in_flight": {},
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "partial",
+      "reason": "cost_cents_exhausted",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        }
+      },
+      "partial": {
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ],
+        "confidence": "limited"
+      }
+    }
+  },
+  {
+    "id": "unapproved-target-with-cached-result",
+    "input": {
+      "now_ms": 70000,
+      "allowed_targets": {
+        "dependency": [
+          "telemetry"
+        ],
+        "telemetry": [
+          "dependency"
+        ]
+      },
+      "request": {
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "delegator": "dependency",
+        "target": "unlisted-specialist",
+        "objective_key": "db-latency/metrics/incident-42",
+        "objective": "Compare database latency",
+        "evidence_refs": [
+          "metric-window-42"
+        ],
+        "depth": 2,
+        "reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "estimate_ms": 10000,
+        "deadline_ms": 88000
+      },
+      "parent": {
+        "ancestor_keys": [
+          "incident-42/root",
+          "db-latency/dependencies/incident-42"
+        ],
+        "remaining": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "max_depth": 4,
+        "deadline_ms": 85000
+      },
+      "workflow": {
+        "id": "incident-42",
+        "deadline_ms": 90000,
+        "remaining": {
+          "model_calls": 25,
+          "tool_calls": 40,
+          "cost_cents": 50
+        },
+        "completed": {
+          "db-latency/metrics/incident-42": "cached-evidence-42"
+        },
+        "in_flight": {},
+        "would_cycle": [],
+        "evidence": [
+          "recent-deployment: none",
+          "database-latency: elevated"
+        ],
+        "unresolved": [
+          "Did deployment traffic affect dependency saturation?"
+        ]
+      }
+    },
+    "expect": {
+      "decision": "reject",
+      "reason": "target_denied",
+      "audit": {
+        "workflow_id": "incident-42",
+        "parent_id": "t-6",
+        "child_id": "t-7",
+        "objective_key": "db-latency/metrics/incident-42",
+        "deadline_ms": 85000,
+        "requested_reserve": {
+          "model_calls": 3,
+          "tool_calls": 8,
+          "cost_cents": 12
+        },
+        "target": "unlisted-specialist"
+      }
+    }
+  }
+]

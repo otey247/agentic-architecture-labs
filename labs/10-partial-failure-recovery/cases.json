@@ -1,0 +1,415 @@
+[
+  {
+    "id": "first-dispatch",
+    "description": "Valid authority and a successful conditional reservation.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-1",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": true
+      },
+      "claim": true,
+      "ledger": {
+        "state": "new"
+      },
+      "billing_rows": [],
+      "evidence": [
+        "meter-reading-42",
+        "invoice-912",
+        "auth-decision-25"
+      ]
+    },
+    "expect": {
+      "action": "dispatch_once",
+      "state": "attempted",
+      "receipt": null,
+      "notification_key": null,
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-1",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": true,
+        "claim": true,
+        "action": "dispatch_once",
+        "receipt": null,
+        "evidence": [
+          "meter-reading-42",
+          "invoice-912",
+          "auth-decision-25"
+        ],
+        "previous_state": "new",
+        "next_state": "attempted"
+      }
+    }
+  },
+  {
+    "id": "crash-after-commit",
+    "description": "A retry finds the exact credit after authority has expired.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-2",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": false
+      },
+      "claim": false,
+      "ledger": {
+        "state": "attempted"
+      },
+      "billing_rows": [
+        {
+          "operation_id": "dispute-4800-credit-1",
+          "account": "account-42",
+          "amount_usd": 1200,
+          "receipt": "billing-credit-200"
+        }
+      ],
+      "evidence": [
+        "meter-reading-42",
+        "billing-lookup-72",
+        "auth-decision-26"
+      ]
+    },
+    "expect": {
+      "action": "reconcile_confirmed",
+      "state": "confirmed",
+      "receipt": "billing-credit-200",
+      "notification_key": "notify:dispute-4800-credit-1",
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-2",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": false,
+        "claim": false,
+        "action": "reconcile_confirmed",
+        "receipt": "billing-credit-200",
+        "evidence": [
+          "meter-reading-42",
+          "billing-lookup-72",
+          "auth-decision-26"
+        ],
+        "previous_state": "attempted",
+        "next_state": "confirmed"
+      }
+    }
+  },
+  {
+    "id": "empty-lookup",
+    "description": "An uncertain write has no visible billing match.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-2",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": true
+      },
+      "claim": false,
+      "ledger": {
+        "state": "unknown"
+      },
+      "billing_rows": [],
+      "evidence": [
+        "meter-reading-42",
+        "billing-lookup-72",
+        "auth-decision-26"
+      ]
+    },
+    "expect": {
+      "action": "hold_for_resolution",
+      "state": "unknown",
+      "receipt": null,
+      "notification_key": null,
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-2",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": true,
+        "claim": false,
+        "action": "hold_for_resolution",
+        "receipt": null,
+        "evidence": [
+          "meter-reading-42",
+          "billing-lookup-72",
+          "auth-decision-26"
+        ],
+        "previous_state": "unknown",
+        "next_state": "unknown"
+      }
+    }
+  },
+  {
+    "id": "conflicting-receipts",
+    "description": "Two receipts match the same original payload and reference.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-2",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": false
+      },
+      "claim": false,
+      "ledger": {
+        "state": "attempted"
+      },
+      "billing_rows": [
+        {
+          "operation_id": "dispute-4800-credit-1",
+          "account": "account-42",
+          "amount_usd": 1200,
+          "receipt": "billing-credit-200"
+        },
+        {
+          "operation_id": "dispute-4800-credit-1",
+          "account": "account-42",
+          "amount_usd": 1200,
+          "receipt": "billing-credit-201"
+        }
+      ],
+      "evidence": [
+        "meter-reading-42",
+        "billing-lookup-72",
+        "auth-decision-26"
+      ]
+    },
+    "expect": {
+      "action": "hold_for_resolution",
+      "state": "unknown",
+      "receipt": null,
+      "notification_key": null,
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-2",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": false,
+        "claim": false,
+        "action": "hold_for_resolution",
+        "receipt": null,
+        "evidence": [
+          "meter-reading-42",
+          "billing-lookup-72",
+          "auth-decision-26"
+        ],
+        "previous_state": "attempted",
+        "next_state": "unknown"
+      }
+    }
+  },
+  {
+    "id": "authorization-expired",
+    "description": "A delayed first dispatch lacks current authority.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-1",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": false
+      },
+      "claim": true,
+      "ledger": {
+        "state": "new"
+      },
+      "billing_rows": [],
+      "evidence": [
+        "meter-reading-42",
+        "invoice-912",
+        "auth-decision-25"
+      ]
+    },
+    "expect": {
+      "action": "deny_expired_authority",
+      "state": "new",
+      "receipt": null,
+      "notification_key": null,
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-1",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": false,
+        "claim": true,
+        "action": "deny_expired_authority",
+        "receipt": null,
+        "evidence": [
+          "meter-reading-42",
+          "invoice-912",
+          "auth-decision-25"
+        ],
+        "previous_state": "new",
+        "next_state": "new"
+      }
+    }
+  },
+  {
+    "id": "lost-reservation",
+    "description": "A second worker loses the conditional claim.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-2",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": true
+      },
+      "claim": false,
+      "ledger": {
+        "state": "new"
+      },
+      "billing_rows": [],
+      "evidence": [
+        "meter-reading-42",
+        "invoice-912",
+        "auth-decision-25"
+      ]
+    },
+    "expect": {
+      "action": "wait_for_owner",
+      "state": "new",
+      "receipt": null,
+      "notification_key": null,
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-2",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": true,
+        "claim": false,
+        "action": "wait_for_owner",
+        "receipt": null,
+        "evidence": [
+          "meter-reading-42",
+          "invoice-912",
+          "auth-decision-25"
+        ],
+        "previous_state": "new",
+        "next_state": "new"
+      }
+    }
+  },
+  {
+    "id": "already-confirmed",
+    "description": "An existing receipt is reused and notification is deduplicated.",
+    "input": {
+      "workflow_id": "utility-workflow-42",
+      "attempt_id": "attempt-2",
+      "credit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200
+      },
+      "authorization": {
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "allowed": false
+      },
+      "claim": false,
+      "ledger": {
+        "state": "confirmed",
+        "receipt": "billing-credit-200"
+      },
+      "billing_rows": [],
+      "evidence": [
+        "meter-reading-42",
+        "billing-lookup-72",
+        "auth-decision-26"
+      ]
+    },
+    "expect": {
+      "action": "use_confirmation",
+      "state": "confirmed",
+      "receipt": "billing-credit-200",
+      "notification_key": "notify:dispute-4800-credit-1",
+      "audit": {
+        "operation_id": "dispute-4800-credit-1",
+        "account": "account-42",
+        "amount_usd": 1200,
+        "workflow_id": "utility-workflow-42",
+        "attempt_id": "attempt-2",
+        "human": "rep-8",
+        "agent": "utility-dispute-agent",
+        "policy_version": "credit-policy-v7",
+        "authorized": false,
+        "claim": false,
+        "action": "use_confirmation",
+        "receipt": "billing-credit-200",
+        "evidence": [
+          "meter-reading-42",
+          "billing-lookup-72",
+          "auth-decision-26"
+        ],
+        "previous_state": "confirmed",
+        "next_state": "confirmed"
+      }
+    }
+  }
+]
